@@ -1,13 +1,20 @@
-Una parte considerable de los problemas en ingeniería o física se formulan mediante ecuaciones en derivadas parciales (EDP): la condución del calor, la deformación de un sólido elástico, el movimiento de un fluido, la propagación de campos electromagnético, entre otros \colorbox{red}{COMPROBAR}. Salvo en situaciones muy concretas, estas ecuaciones carecen de ecuaciones analíticas, por lo que su solución requiere de métodos numéricos. \colorbox{green}{REescribir ?}\\
+Una parte considerable de los problemas en ingeniería o física se formulan mediante ecuaciones en derivadas parciales (EDP): la condución del calor, la deformación de un sólido elástico, el movimiento de un fluido, la propagación de campos electromagnético, entre otros. 
+Salvo en situaciones muy concretas, estas ecuaciones carecen de soluciones analíticas, por lo que su solución requiere de métodos numéricos. \colorbox{green}{REescribir ?}\\
 
-EL método de elementos finitos (MEF) es una técnica numérica para aproximar soluciones de estas ecuaciones que se basa en la división de un dominio contínuo en partes más pequeñas, que es lo que se llaman elementos, unicas por nodos para resolver unsistema algebráico. \colorbox{orange}{Algo más ? }\\
+EL método de elementos finitos (MEF) es una técnica numérica para aproximar soluciones de estas ecuaciones que se basa en la división de un dominio contínuo en geometrías más pequeñas, que es lo que se llaman elementos, unicas por nodos para aproximar la solución de estas ecuaciones. Dentro de cada elemento, la incógnita se aproxima mediante una combinación de funciones de forma, normalmente polimómicas:
+\begin{equation}
+u(\mathbf{x})\approx u_h(\mathbf{x}) = \sum_{j=1}^N U_j \phi_j(\mathbf{x})
+\end{equation} 
+\colorbox{orange}{Comprobar que la ecuacion y el texto esten bie }\\
+Al introducir esta aproximación en la forma débil del problema, si la EDP es lineal y estacionaria se transforma en el sistema $\mathbf{KU} = \mathbf{F}$, donde las incógnitas $U_j$ son los grados de libertad \colorbox{red}{Y si no es lineal y estacionario ?--Comprobar esta info}. \\
 
-COn independencia del modelo concreto, la implementación del método de elementos finitos presenta las mismas etapas: la generación de la malla, la definición del espacio de elementos finitos y la numeración de los grados de libertad, el esamblado del sistema lineal, su resolución y, finalmente, el postprocesado de los resultados \colorbox{red}{COmprobar y saber de donde se ha sacado esto.}\\
+COn independencia del modelo concreto, la implementación computacional del método de elementos finitos presenta las mismas etapas: la generación de la malla, la definición del espacio de elementos finitos y la numeración de los grados de libertad, el esamblado del sistema lineal, su resolución y, finalmente, el postprocesado de los resultados \colorbox{red}{COmprobar y saber de donde se ha sacado esto.}\\
 
-Para problemas modelo, estas etapas podrían ser programadas en un número reducido de líneas \colorbox{orange}{si?}. SIn embargo, para problemas tridimensionales la complejidad puede crecer rápidamente, así como si se tienen elementos de alto órden, refinamiento adaptativo de la malla o cálculo en paralelo. \colorbox{red}{deal.ii en especifico para que es ?}. Esta es la razón por la que se justifica la existencia de un amplio conjunto de paquetes \colorbox{green}{paquetes es la palabra ?} de software que implementan de forma más general las etapas del MEF y que el usuario puede reutilizar para su propio problema \colorbox{pink}{EStaría bien saber si los paquetes hacen esto de verdad y no otra cosa o algo }.\\
+Para problemas modelo, como podría ser la ecuación de Poisson en una dimensión con elementos lineales \colorbox{orange}{Sí ? },  estas etapas podrían ser programadas en un número reducido de líneas \colorbox{orange}{si?}. SIn embargo, para problemas tridimensionales la complejidad puede crecer rápidamente, así como si se tienen elementos de alto órden, refinamiento adaptativo de la malla o cálculo en paralelo. \colorbox{red}{deal.ii en especifico para que es ?}. Esta es la razón por la que se justifica la existencia de un amplio conjunto de paquetes \colorbox{green}{paquetes es la palabra ?} de software que implementan de forma más general las etapas del MEF y que el usuario puede reutilizar para su propio problema \colorbox{pink}{EStaría bien saber si los paquetes hacen esto de verdad y no otra cosa o algo }.\\
 
 ESte trabajo se centra en uno de estos paquetes, la librería deal.II, desde la prespectiva de la programación orientada a objetos. \colorbox{green}{reescribir}\\
-\section{Introducción a los Entornos de Elementos Finitos} En este trabajo con
+\section{Introducción a los Entornos de Elementos Finitos}
+ En este trabajo con
 entorno de elementos finitos se refiere a cualquier paquete de software que
 implemente el método y que un usuario pueda emplear para resolver su propio
 problmea. EL esquema orientativo que se propone en la asignatura TAller de
@@ -18,29 +25,82 @@ propio. \item Entornos especializados. Estos están pensados para un tipo de
 problema en concreto. \item Entornos híbridos, que caen en más de una de las
 clasificaciones anteriores. \end{itemize} \colorbox{red}{POner el nombre de
 ejemplos de varios}.\\
+La elección de unos u otros depende de un compromiso \colorbox{green}{No me gusta esta formulacion}. Un lenguaje propio reduce la cantidad de código a programar, mientras que con una librería pura se tiene que programar más, pero a cambio de un mayor control en cada etapa \colorbox{green}{ETAPA ?}.\\
+
+Además, el entorno no siempre trabaja solo y suele depender de otras librerías o programas. Por ejemplo, para la visualización de resultados en este trabajo se ha necesitado ParaView. \colorbox{red}{USo alguna libreria de algebra lineal ? }\\
 
 \colorbox{green}{AÑADIR MÁS, TIPO RESTO DE ELEMENTOS Y TAL}\\
 
-COn esto en consideración, el resto de trabajo se centra en deal.II.
-\colorbox{orange}{reescribir esto: La elección no es casual: es una librería
-pura, escrita en C++, con un diseño orientado a objetos muy explícito, y es
-además uno de los paquetes libres más completos y mejor documentados que existen.
-Eso la convierte en un buen lugar para hacer lo que propone la asignatura:}.
-COn el objetivo de mirar por dentro un entorno de elementos finitos con el
-contexto de la programación orientada a objetos y valorar lo que ofrece en
-comparación de la curva de aprendizaje. \colorbox{green}{ALgo más}.
+COn esto en consideración, el resto de trabajo se centra en deal.II. Se ha escogido porque se trata de una librería pura, muy documentada y cuyo diseño explicita el uso de programación orientada a objetos.\\
+
+% \colorbox{orange}{reescribir esto: La elección no es casual: es una librería
+% pura, escrita en C++, con un diseño orientado a objetos muy explícito, y es
+% además uno de los paquetes libres más completos y mejor documentados que existen.
+% Eso la convierte en un buen lugar para hacer lo que propone la asignatura:}.
+% COn el objetivo de mirar por dentro un entorno de elementos finitos con el
+% contexto de la programación orientada a objetos y valorar lo que ofrece en
+% comparación de la curva de aprendizaje. \colorbox{green}{ALgo más}.
 \section{Programación orientada a objetos en C++}
 
 C++ es un lenguaje de programación compilado y multiparadigma que combina velocidad cercana al hardware con abstracciones de alto nivel. Admite la programación procedural \colorbox{green}{que es esto ?} que se hereda de C, la programación orientada a objetos y la programación genérica mediante plantillas
 \colorbox{green}{que es esto ?}. \colorbox{orange}{HAce falta reescribir absolutamente todo eh ? Ademas comprueba que esté bien. todo el párrafo} deal.II emplea los dos últimos paradigmas , de modo que su comprensión requiere conocer como se expresan en C++ los conceptos de programación orientada a objetos que se han estudiado en la primera parte de la asignatura.\\
 
-Primero vamos  empezar con la organización del código en C++. Un programa en este lenguaje suele repartirse entre archivos de cabecera y archivos de implementacion \colorbox{green}{COmproba y reescribir}. EN los primeros se tienen las 'declaraciones' y en los segundos las definiciones \colorbox{green}{reescribir}. \colorbox{red}{DECIR COMO SE ORGANIZA DEAL II (también decir lo de include y tal)}. \\
+\subsection{Organización del código}
+Un programa en C++ suele repartirse entre archivos de cabecera (\texttt{.h \text{o} .hpp}) y archivos de implementación (\texttt{.cc \text{o} .cpp})\colorbox{red}{deal.ii lo usa así ?}. Los primeros contienen las declaraciones y los segundos las definiciones. Cada archivo de implementación se compila por separado y el enlazador \colorbox{green}{que coño es esto} une los resultados en un ejecutable. \colorbox{yellow}{Añado lo de include o no ?}\\
+\colorbox{red}{DECIR COMO SE ORGANIZA DEAL II (también decir lo de include y tal)}. \\
+\subsection{Clases y objetos}
+
+Una clase es un tipo de dato \colorbox{red}{REESCRIBIR ESTO}que agrupa un conjunto de atributos y métodos. Un objeto es una instancia concreta de una clase.  UNa clase se declara con la palabra reservada \texttt{class} , seguida por su nombre, y un bloque entre llaves terminado en punto y coma. 
+El acceso a cada miembro se controla con tres especificadores: \texttt{public}, que implica que es acesible desde cualquier parte del programa
+; \texttt{protected}, que implica que es accesible desde la propia clase y sus derivadas ? ; y, finalmente \texttt{private}, es decir, es accesible solo desde la propia clase. \colorbox{green}{COmprobar que esto es así}.\\
+
+También se puede definir con la palabre \texttt{struct}, con la salvedad de que en una \texttt{class} los miembros son privados salvo que se indice lo contrario; mientras que en \texttt{struct} es al revés.
+% UN objeto se crea declarando una variable del tipo clase, y se accede a sus miembros públicos con el operador punto. Un ejemplo de un programa con clase e instancia a la clase y demás\colorbox{green}{COmprobar todo esto y reescribir} está en el ejemplo \colorbox{blue}{AÑADIR EJEMPLO}. Los atributos son las variables declaradas dentro de la clase y los métodos son las funciones, también declaradas dentro de la clase. EL acceso a cada miembro lo determinan tres especificadores: \texttt{public}:accesible desde cualquier parte del programa; \texttt{private}: accesible solo desde los métodos de la propia clase; y \texttt{protected}, accesible desde su propia clase y desde sus clases derivadas. ES de común práctica el declarar los atributos como privados y depués tener métodos públicos para consutarlos, o, en su caso, modificarlos. \colorbox{orange}{Organizar y reescribir todo este texto}. En deal.II las clases exponen una interfaz pública y mantienen sus datos internos privados \colorbox{red}{COmprobar esto y dar un ejemplo}.\\
+
+La encapsulación consiste en mantener los atributos como privados y presentar métodos públicos para tratar con ellos \colorbox{orange}{ESO ES LA ENCAPSULACION ?}. \colorbox{red}{Por que he puesto esto ?}\\
+
+Los listings 1.1, 1.2 y 1.3. muestran un ejemplo completo. \colorbox{red}{AÑADIR LOS LISTINGS DEL COMPLETO}.
+\colorbox{yellow}{AÑADIR EL CÓDIGO Y ADEMÁS -- LO QUE HAY EN LA PÁGINA 4 SI TAL.}\\
+
+\subsection{Herencia, polimorfismo y plantillas ?}
+\colorbox{green}{reescribir:}La herencia permite definir una clase heredada a partir de una clase base, de la que recibe sus miembros. Expresa una relación 'es un' y se indica con dos puntos tras el nombre de la clase, normalmente seguidos de \texttt{public}. Si la clase base declara un método como \texttt{virtual}, las derivadas pueden redefinirlo,  y la versión que se ejecuta se decide en tiempo de ejecución según el tipo real del objeto: es el polimorfismo dinámico. Un método virtual puro (\texttt{= 0}) no tiene por qué implementarse en la clase base; la clase que lo contiene es abstracta y no puede instanciarse.\\
+
+Las plantillas ofrecen otra forma de reutilizar código \colorbox{red}{AÑADIR MÁS}.
 
 
-\colorbox{pink}{Unir con lo anterior}Una clase es un tipo de dato \colorbox{red}{REESCRIBIR ESTO}que agrupa un conjunto de atributos y métodos. UN objeto es una instancia concreta de una clase.  UNa clase se declara con la palabra reservada \texttt{class} , seguida por su nombre, y un bloque entre llaves terminado en punto y coma. TAmbién se puede definir con la palabre \texttt{struct}, con la salvedad de que en una \texttt{class} los miembros son privados salvo que se indice lo contrario; mientras que en \texttt{struct} es al revés. UN objeto se crea declarando una variable del tipo clase, y se accede a sus miembros públicos con el operador punto. Un ejemplo de un programa con clase e instancia a la clase y demás\colorbox{green}{COmprobar todo esto y reescribir} está en el ejemplo \colorbox{blue}{AÑADIR EJEMPLO}. Los atributos son las variables declaradas dentro de la clase y los métodos son las funciones, también declaradas dentro de la clase. EL acceso a cada miembro lo determinan tres especificadores: \texttt{public}:accesible desde cualquier parte del programa; \texttt{private}: accesible solo desde los métodos de la propia clase; y \texttt{protected}, accesible desde su propia clase y desde sus clases derivadas. ES de común práctica el declarar los atributos como privados y depués tener métodos públicos para consutarlos, o, en su caso, modificarlos. \colorbox{orange}{Organizar y reescribir todo este texto}. En deal.II las clases exponen una interfaz pública y mantienen sus datos internos privados \colorbox{red}{COmprobar esto y dar un ejemplo}.\\
+\colorbox{red}{POR QUE SE HAN AÑADIDO ESTAS CARACTERÍSTICAS Y NO OTRAS O MÁS}
 
-\colorbox{red}{DEFINIR EL NOMBRE DE COMO SE LLAMAN LAS COSAS EN deal.II y tal :)}\\
-\subsection{EStructura de deal II -- CAmbiar nombre }
+\section{la librería deal.II}
+deal.II es una librería de C++ para resolver EDP mediante elementos finitos \colorbox{red}{ADAPTATIVOS}.
+Surgió en los años 90 en la Universidad de Heidelberg y su nombre hace alusión a su precesora: DEAL, \textit{Diferential Equations Analysis Library}. \colorbox{blue}{Referenciar}. Se encarga de la gestión y el refinamiento de la malla, los grados de libertad, el algebra lineal y la salida de resultados \colorbox{red}{COMPROBAR TODO ESTO EN LA DOCUMENTACION}. 
+\colorbox{red}{COMPROBAR TODO ESTO:} Destaca por el refinamiento adaptativo, la programación independiente de la dimensión mediante plantillas y el cálculo en paralelo. Sin embargo, tiene una complicación importante \colorbox{green}{No me gusta esta formulación}: No incluye los modelos físicos listos para usar, por lo que es el usuario quien tiene que programar la formulación débil del problema a solucionar. \\
+
+La versión estudiada es la 9.8.0 (publicada en agosto de 2026), que requiere un compilador compatible con C++17.
+\subsection{Organización y convenciones --\colorbox{orange}{COMPROBAR TODO ESTO EN LA DOCUMENTACIÓN}}
+Las cabeceras se encuentran en \texttt{include/deal.II/} y las implementaciones en \texttt{source/}, ambas divididas en módulos: \texttt{grid} (mallas), \texttt{dofs} (grados de libertad), \texttt{fe} (elementos finitos), \texttt{lac} (álgebra lineal), \texttt{numerics} (herramientas numéricas y salida) y \texttt{base} (utilidades comunes), entre otros. Así, \texttt{\#include <deal.II/fe/fe\_q.h>} da acceso a la clase \texttt{FE\_Q}. Como gran parte de la librería son plantillas, muchas se instancian de forma explícita para las dimensiones 1, 2 y 3 a partir de archivos \texttt{.inst.in}, lo que evita recompilarlas en cada programa de usuario.\\
+
+Todo el código pertenece al espacio de nombres \texttt{dealii}. Las clases se nombran con mayúscula inicial en cada palabra (\texttt{DoFHandler}) y las funciones y variables, con minúsculas y guiones bajos (\texttt{distribute\_dofs}). Las clases exponen una interfaz pública y, en general, ocultan sus datos: en \texttt{Triangulation}, por ejemplo, el vector de vértices es privado y se consulta con el método público \texttt{get\_vertices()}, que devuelve una referencia constante. Hay excepciones justificadas, como el grado del elemento, \texttt{degree}, que es público pero constante.
+\subsection{Clases principales}
+En la table \colorbox{pink}{referenciar} se muestra en resumen las funciones de la librería que se corresponden con cada etapa del MEF que se ha definido previamente en la sección \colorbox{pink}{REFERENCIAR LA SECCIÓN}. \colorbox{red}{COMPROBAR LA TABLA}.
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Etapas del MEF y clases de deal.II.\colorbox{green}{AÑADIR MÁS}}
+  \label{tab:clases}
+  \begin{tabular}{ll}
+    \hline
+    Etapa & Clases  \\
+    \hline
+    Malla & \texttt{Triangulation}, \texttt{GridGenerator}, \texttt{GridIn} \\
+    Espacio y grados de libertad & \texttt{FiniteElement}, \texttt{FE\_Q}, \texttt{DoFHandler} \\
+    Ensamblado & \texttt{FEValues}, \texttt{QGauss}, \texttt{Mapping} \\
+    Resolución & \texttt{SparseMatrix}, \texttt{Vector}, \texttt{SolverCG} \\
+    Postprocesado & \texttt{DataOut} \\
+    \hline
+  \end{tabular}
+\end{table}
+\subsection{\colorbox{violet}{Añado lo de jerarquia de clases --COMPROBAR PRIMERO SI ESTÁ BIEN ? y lo de UML --ver si hay algo en la documentación  ?}}
+
 %========================================================
 %COMPROBAR ESTO
 %================================================
@@ -67,6 +127,4 @@ Primero vamos  empezar con la organización del código en C++. Un programa en e
 \colorbox{red}{QUE VERSION DE C++ REQUIERE DEAL.II}\\
 \colorbox{green}{HABLAR DE UML y si seria mejor para la documentacion}
 
-\subsubsection{REESCRIBIR TODO ESTO: }
-AÑADIR TODA TEORÍA INTRODUCIION 
 
