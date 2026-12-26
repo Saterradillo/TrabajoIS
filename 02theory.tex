@@ -1,0 +1,123 @@
+En esta sección se presenta, por un lado la motivación o justificación de la elección de emplear entornos de elementos finitos, y, en específico de escoger deal.II en este trabajo. Y, por otro lado, la instalación y problemas o dificultades con ella. \\
+
+\section{Motivación del empleo de entornos de elementos finitos. }
+
+Un programa de elemento finitos para un problema modelo puede ser sorprendentemente corto. Alberty, Carstensen y Funken demostraron que cerca de 50 lineas de Matlab bastan para resolver problemas elíptimos en 2 dimensiones (\colorbox{cyan}{LA cita es alberty1999. COMPROBAR QUE ESTO ES ASÍ}). EL problema se establece cuando se analizan problemas más complejos, como puede ser aumentar las dimensiones del problema, o usar elementos de mayor órden. EN la documentación ES LA DOCUMENTACION ? de deal.II se expone claramente que los códigos de elementos finitos suelen ser grandes y complejos \colorbox{cyan}{LA cita es arndt2021}. \\
+
+Hay pasos en el método de elementos finitos que son comunes a los problemas y que no tienen que ver con la física de estos. Pueden ser \colorbox{orange}{O SON ?} la malla, la numeracińo de los grados de libertad, las reglas de cuadratura, el ensamblado de la matriz o la escritura de resultados. Un entorno permite que el esfuerzo del usuario se centre en lo específico de cada problema, es decir, el modelo, los datos y la interpretación del resultado. Deal.II ofrece toda la funcionalidad relacionada con la discretización de elementos finitos para que el usuario la integre en su programa \colorbox{cyan}{COmprobar esto último . cite: arndt2021}.\\
+
+
+Una de las ventajas de los entornos es el paralelismo que estos presentan, ahorrando al usuario el tener que programarlo por si mismo. deal.II combina hilos mediante TBB para aprovechar los núcleos de un mismo ordenador con MPI para el cálculo paralelo. \colorbox{red}{COmprobar esto último}. Además, ha de notarse que un entorno ha sido probado por una aplia comunidad, con una alta cantidad de pruebas, dando luz a mejoras. 
+Los autores de deal.II mantienen un conjunto de más de 12000 pruebas que se
+ejecutan varias veces al día, y señalan que el número de errores comunicados en
+sus foros es pequeño para un proyecto de ese tamaño \colorbox{cyan}{cite:arndt2021. COMPROBAR ESTO ÚLTIMO}.\\
+
+Si bien los softwares comerciales, como pueden ser Ansys o COMSOL, que han sido empleados en varias asignaturas del máster, suelen tener más funcionalidades que los paquetes libres, tienen una principal desventaja y es que funcionan como 'cajas negras' \colorbox{orange}{reescribir}. SIn embargo, los softwares libres permiten al usuario entender cómo están hechos y modificarlos en el caso de que haga falta. \colorbox{yellow}{COMPROBAR ESTO, Y SI ES VERDAD INCLUIR: 
+deal.II ha recibido el premio Wilkinson de software numérico en 2007 y un premio
+de SIAM en 2025.}\\
+
+
+La eleción de entorno de este trabajo ha sido la librería deal.II ya que pone en evidencia la programación orientada a objetos vista en la primera parte de la asignatura \colorbox{red}{EL resto de entornos no ?}. En deal.II cada programa es una clase: se define la clase del problema, con métodos privados para crear la malla, preparar el sistema, ensamblarlo, resolverlo y escribir los resultados; y un método público que los llama en órden. EL programa principal se limita a crear un objeto de dicha clase y ejecutarlo. Además, a la hora de decidir, se tomó en cuenta la amplia cantidad de documentación que existe; así como la cantidad de programas de ejemplos que hay (104 ejemplos). \\
+
+Por otro lado, esta elección se ha realizado por el lenguaje de programación que emplea el entorno. Teniendo conocimiento de Python, MATLAB y C++ dejaba cierta libertad en la decisión. El saber C++ desactiva el principal problema de emplear deal.II. ADEMÁS \colorbox{red}{Añadir más de esto}\\
+
+No hay que dejar de lado que deal.II recibió el premio su equipo recibió en 2025
+el premio SIAM/ACM de Ciencia e Ingeniería Computacional CITA:clemson2025,
+además de seguir publicando versiones con regularidad CITA:arndt2025. Además que ha sido usado en artículos cientificos REFERENCIAR ALGUNO.\\
+
+\colorbox{yellow}{INtegrar de alguna manera que: da acceso a métodos o problemas
+que uno no se plantearía uno mismo por su dificultad.}
+
+\section{Instalación de la herramienta}
+
+Lo primero que hay que considerar es que la herramienta está preparada para el sistema operativo Linux o macOS. En mi caso estamos en Windows, así que inicialmente he tenido que preparar la imagen de Linux en Windows. Para ello, se ha instalado Ubunto 24.04 en  PowerShell. \\
+
+El primer contacto con la documentación de deal.II \colorbox{blue}{Referenciar} se ha hecho en la instalación, lo cual plantea una pregunta muy sencilla: ¿Basta la guía oficial para instalar la librería en un equipo ? En este apartado se expondrá si la guía es suficiente para una instalación satisfactoria, el tiempo de instalación y los problemas que esta ha podido ocasionar.\\
+\colorbox{yellow}{Añadir el entorno de prueba y las caracteristicas de mi ordenador ?}\\
+La guía exige un compilador compatible con C++ 17, Cmake version 3.13.4 o posterior, GNU make versión 3.78 o posterior \colorbox{yellow}{VER MI VERSION}, u otro generador que sea soportado por CMake como Ninja o Visual Studio.
+El resto de librerías son
+opcionales o, como Boost y TBB, vienen incluidas con deal.II por si no se
+encuentran en el sistema. En este caso se instalaron con el gestor de paquetes
+\texttt{apt}:
+
+\begin{lstlisting}[language=bash, showstringspaces=false]
+sudo apt install -y build-essential cmake libtbb-dev \
+  libboost-all-dev openmpi-bin libopenmpi-dev liblapack-dev \
+  libblas-dev zlib1g-dev libp4est-dev petsc-dev
+\end{lstlisting}
+
+Una vez instaladas las dependencias, se ha creado un directorio y una vez dentro, se ha descargado deal.II (archivo comprimido, tipo .tar.gz) de internet con: 
+\begin{lstlisting}[language=bash, showstringspaces=false]
+wget https://github.com/dealii/dealii/releases/download/v9.8.0/dealii-9.8.0.tar.gz
+\end{lstlisting}
+Se ha descomprimido con: 
+\begin{lstlisting}[language=bash, showstringspaces=false]
+tar xzf dealii-9.8.0.tar.gz
+\end{lstlisting}
+Como propone la guía.\\
+
+Ahora, creamos una carpeta donde vamos a poner la build y hay que moverse a ella. Después se hace cmake para configurar el proyecto y generar los archivos nativos que necesita el compilador para instalar el programa:
+\begin{lstlisting}[language=bash, showstringspaces=false]
+mkdir build && cd build\\
+cmake -DCMAKE_INSTALL_PREFIX=$HOME/dealii/install -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=OFF ../dealii-9.8.0
+\end{lstlisting}
+Una vez acabado, se ha ejecutado el programa con make: 
+\begin{lstlisting}[language=bash, showstringspaces=false]
+make --jobs=4 install
+\end{lstlisting}
+Esto significa que a la hora de compilar se realizan 4 trabajos en paralelo. Este paso es el más largo, la guía estima entre unos minutos y una hora, aunque en el caso de nuestra instalación ha tardado algo más de 3 horas.\\
+
+Compilar un objeto gasta muchos recursos del ordenador, por ello, una buena práctica a seguir cuando compilamos objetos es no usar todos los núcleos de nuestro ordenador y dejar alguno libre. La guía propone 1 trabajo por núcleo, pero advierte que el compilador utiliza mucha memoria y de que si esta se agota, puede fallar la compilación.\\
+
+Mientras el archivo compilaba saltaron diferentes warnings. Uno de ellos ocurrió en el archivo \texttt{grid\_in.cc} que, analizando el código, se ve que es un falso positivo. El aviso no cortó al instalación, y lo que indica es que la función afectada ordena con \texttt{std::sort} los vértices de una cara, que son como máximo cuatro, y el acceso a la posición 16 pertenece a una rama que solo se ejecuta con más de 16 elementos. La guía no menciona que puedan aparecer este tipo de avisos.\\
+
+Por último, se guardó la ruta de la instalación en la variable \texttt{DEAL\_II\_DIR}:
+
+\begin{lstlisting}[language=bash, showstringspaces=false]
+echo 'export DEAL\_II\_DIR=$HOME/dealii/install' >> ~/.bashrc
+source ~/.bashrc
+\end{lstlisting}
+
+La variable no es necesaria para instalar la librería pero se usa para que CMake la encuentre cuando no está en una carpeta estándar. Esto tampoco aparece en la guía de instalación.\\
+
+En general, instalar el entorno ha tardado algo más de 4 horas. El procedimiento que se ha seguido durante la instalación es la estándar para cualquier programa en Linux. Cualquier error que se haya podido tener ha podido ser por no tener instalada algún dependencia en concreto.\\
+
+La tabla \ref{tab:comparación} resume la comparación entre la guía oficial y la instalación realizada.\\
+\begin{table}
+  \centering
+  \caption{A MODIFICAR}
+  \label{tab:comparación}
+  \begin{tabular}{|c|c|}
+    \hline
+    Paso & Resultado  \\
+    \hline
+    Dependencias & Añadido\\
+    Descomprensión & Coincide\\
+    Configuración & Adaptado \\
+    Compilación & Coincide \\
+    Variable de entorno & Añadido \\
+    \hline
+  \end{tabular}
+\end{table}
+
+La guía es fiel en las órdenes de descompresión, configuración y compilación. Estas funcionaron como están escritas, solo cambiando las rutas y dos opciones que la guía documenta. Es menos completa en lo que rodea a la compilación, ya que ni los nombres de los paquetes ni la variable \texttt{DEAL\_II\_DIR} figuran en ella. Bastaría con añadir una orden de instalación de dependencias para las distribuciones más comunesy un enlace a la página de proyectos de usuario para que el proceso quedara descrito totalmente. Además, aunque esto es normal que no se explique en la guía de instalación de deal.ii, sería necesario mirar una guía de instalación y manejo de Linux para los usuarios que no estén habituados a trabajar con este sistema operativo.\\
+
+La guía además recomienda para visualizar las imágenes descargar programas externos como Paraview e Inkscape. Para hacer esto, es tan sencillo como hacer 
+
+\begin{lstlisting}[language=bash, showstringspaces=false]
+sudo apt-get install paraview inkscape
+\end{lstlisting}
+
+Y esperar a que se descarguen todos los archivos. Estos programas serán necesarios para visualizar los resultados de los ejemplos de uso de deal.ii.
+
+\colorbox{red}{Comprobar todo lo siguiente:}\\
+
+
+
+\colorbox{red}{Añadir el tiempo de instalacion}\\
+\colorbox{red}{AÑADIR TODO LO QUE FALTA}
+
+
+
+
+

@@ -1,0 +1,207 @@
+\documentclass[12pt, oneside]{book}
+\usepackage{tfgstyle}
+\usepackage{listings} \lstset{language=C++, basicstyle=\ttfamily\small,
+breaklines=true, columns=fullflexible, literate={á}{{\'a}}1 {é}{{\'e}}1
+{í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+% Gustavo was here
+\title{Neutrinos as a Window to New Physics (Provisional)}
+\author{Nicolás Babío Elguero}
+\date{Junio 2026}
+
+\begin{document}
+
+
+\frontmatter
+\thispagestyle{empty}
+
+\vspace{0.3cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=2.3cm]{images/Logo-UCnuevo (1).png}
+    \label{logo 50UC}
+\end{figure}
+
+\begin{center}
+    \vspace{0.3cm}
+    \huge
+    Facultad de Ciencias
+
+    Instituto de Física Teórica
+
+
+    \vspace{1.4cm}
+
+    \huge
+    \textbf{Neutrinos como una Ventana a Nueva Física}
+
+    \vspace{0.3cm}
+    \LARGE
+    
+
+    \vspace{2cm}
+    \Large
+    Trabajo de Fin de Máster
+
+    para acceder al
+    \vspace{0.4cm}
+
+    \textbf{MÁSTER EN FÍSICA TEÓRICA}
+    \vspace{2cm}
+\end{center}
+
+\begin{flushright}
+    \Large
+    \textbf{Autor: Nicolás Babío Elguero}
+
+    \vspace{0.3cm}\textbf{
+    Director: Enrique Fernández Martínez}
+
+    \vspace{0.3cm} \textbf{
+    Fecha: Junio 2026}
+\end{flushright}
+
+
+\newpage{\ }
+\thispagestyle{empty}
+
+
+
+\chapter*{Resumen}
+Resumen en español
+
+
+
+\newpage{\ }
+\thispagestyle{empty}
+
+% Indice
+% \chapter*{Índice}
+% \renewcommand{\contentsname}{}
+
+\tableofcontents
+\newpage{\ }
+\thispagestyle{empty}
+
+\mainmatter
+
+\chapter{Introducción}
+\input{01introduction.tex}
+\chapter{Motivación de la elección del entorno y puesta en marcha.}
+\input{02theory.tex}
+
+
+
+
+
+\backmatter
+\renewcommand\bibname{Referencias}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\addcontentsline{toc}{chapter}{Referencias}
+
+\end{document}
+
+
+%            │Entrance hidden by
+%            │Bricks and rubble
+%        ▂▃▂▅▇▅▅▇▄▃
+%     ┳  ║       ║▔▔▔▔▔▔▔
+%     │  ╚╗     ╔╝  
+%     │   ║     ║   │
+%    6ft  ╚╗   ╔╝   │
+%     │====o   ╚════│═════╗
+%     │   │║@    ▇▅▆▇▆▅▅█ ║
+%     ┷   │╚│═════════════╝
+% Air vent│ │Fan
+
+
+%                                                                                                                       
+                                                                                                                       
+                                                                                                                       
+ ````` ``  `  `             ```` ``                  `         ``     `    ``;;;;;;;;;;;;;;;;``````````` ```     ``````
+ixsx*rxxi%>)\>))>>>>>\)>>\\|lljfn%\)\\\))|||\>>i>)\%%%%eex*r%?r%%>irec%e*rxbNNNNNNNN@@@NNNNNNBo177enue%%%2VXjgE5j?vvc?[
+*%ee*rii%ixrii)))ii>\)\>\|//|\irrx|>||///||)>>>>>\\\i))\)>i))ix)>is%icxxnOBBBNNNNN8OO@BB@MNMMMNju7[[*1Ix?*t6enj?ejwwrv\
+)i*rii))ixi))>>><\\)\\)>|///)))))>|//////|>>\||c|||))|""")\>>)x<<xsi<i*BBBBBBNNNNNbbOOO8OMMMMMMBe![ee7*lrsr*[6g!?rj1r?r
+)i%)<\>)i))<<>>>)irsx2!)\<<s)"||||///|>)v%i%l%i//////|/||<x*ji<<<<iixOBBBBBBBNNNNN@bbbOB@NMMMMMMBoooofsci>>v!rv>>}v}jcc
+{x)))<))))<\\<<)iixxx%si\))xx\/|/////>)rc%i>*??>||////|))<<<<ii<<<<hBBBBBBBBBNNNNNNNBBBNNNMMMMMMNOu6jOx%>||>cxt}!rrr%ce
+!ri)))iixi>>\\>>))ii%%*x<<\\)|)|////\%)>))i)%e?r||/""|))""||<<<<%OBBBBBBBBBBBBBBBBNNNNNMNNNNMMMMMMbFVb*>\csr>>>vvr/r)<v
+xi)<)ix*!%><)<)\>>)iiixii<\)"">////)\>||\))lccr%)//"|)))"""|<<<2BBBBBBBBBBBBBBBBBBNNNNNMNNNNMMMMMMMBVVs*7)>>xv\r!rvvv\[
+)xxi%r)))%%>>))))\>)))xii<)")<icx%\\\\||">i%iec%\))\\\)"""<<<x@BBBBBBBBBBBBBBBBBBBNNNNNNNNNNMMMMMMMMO21>ii|)r|<vvrrrv>v
+>)r%>%iiixi)<\|)""i%<|<\<||))<|x%%i>\//>\\\)"||>))iiiii)"|<<rHHDBBBBBBBBBBBBBBBBBOPPbbONNNMMMMMMMMNMMbo\c///>xvrr}e[>\<
+vv**%x%xri)<<<||"|<))||)i<<<\<<x%%i>>"")<>)\"")>><ss>%\>x)x%L$HDDBBBBBBBBBBBBBBB@PPbOH@@NNMMMMMMMMNNMB1\|///>\|<>)v)<|)
+%%%xxxxxx)<<<<|""||<<<))i)><\i\s)>>>%\""\\)>irr>>\>>)ii>xi||O$$HHBBBBBBBBBBBBBBBHbbb8BH@NNMMMMMMMMNMMNjc><|\i//||<\|||\
+)%ixx%%ii)<<\\||||)|\ii<||\)<<i%ii>>>|)>)\|>%rrr\\\\>)ii%<|<8$HHHDDBBBBBBBBBBBBBBB8POb@MNNMMMMMMMMNMMNGjvvrxiv/\)vx||>v
+/">xx%ii)<<|"""|\<\<)%)<|)))\\))>>\>>>>>>))x**rx%ii>>)%i>||<HDHHHHHBBBBBBBBBBBBBBBNNNMMNMMMMMMMMMMNMMM1jxv<\>>|<irv|>vv
+"))r*c%%ii<|""""\\)<>i)\|)|||\)>\\\>>><||\)irx%<%iv>)i%i>||<HDHHHHHDBBBBBBBBBBBBBBNNNMMMMMMMMMMMMMNMMfjvvrrv\//vrjrcm?r
+^"%r!*cxxs<)""")\)\>)i<\\\\><<>>>>i%vi>|/|)%x)%|||>))iri))<<HDHHHHHDBBBBBBBBBHBBBBBBNNNNNNMMMMMMMMNM8uu>///\rjggY5ojC!v
+|<\>icxxxi>>><\))))iii>)))|)\\>i>>v%%x>|||>%xr}x<<<%li|\>)<<8DHHHHHDDBBBBBBBHBBBbOPO8MNMMMMMMMMMMMNBeo2jvv<[![j}ngECjrc
+)<)))\\>ii)))i)>>i>\\>|//^;///\\>>i%rlxc>|\i{xlllt|ic\i%cxsxODHHHHHDDDBBBBBHHBPhP8HB8@MMMMMMMMMMMMOLojnjj[[cv\xvrvC!vvv
+"|<i))))\\)\)ixi>6//^^^^^^^^^^/\))vv{xxrx//\rslrrx>%ec>xsii<PHHHHHHHHDDDBDDHHHPhOPhO@8NNMMMMMMMMMBoLoI?l>||>r*<vx/|||)[
+|<<iiii)\""")>sx%c|^^^^^^""^^;^/vvvvcxjlx\|>>lx%rrv>><<>>)<<P$HHHHHHHHHHDDDHHBBBOPPb8NNMMMMMMMMNMf1[**[v////r\|////||>v
+xii%ii<<<|"||<xx\In^^;;^""^^^^^)vvvxl?ItIi\\\si>xi<<>v|||\<<PH$H$$$$$$$$$$H@@HBBBBBNNNNMNNNNNNNMP1!I*I!x)//|6Ds|/^^//)\
+<i<<<||||""|<<xr%lI^;;;^^^^^^^"|xv)xr!lsc)>>))%>>\//vxv<>ii<@$HHHHHHHDDDBBBBDBBBBBBNNNNMMMNNNNN8[111[[I[)>i%?2)))|"/""|
+"i<||"^^^^^"|<%c)v)/^^;;^^^^^""%scxrss/\\>\\)oc<<|"/>x*n%"||BHHHDDDHDBBBBBBBBBBBBBBNNNNMMMNNMMN*lTb&&X6o%%crri>>\\\\)|"
+^>|"|"^^"""|||%rx<)|"^^^^^^""||<xcco&RRRRR@*>\\)/%)li%)%*Ll1m6P8BHHDDDBBDDDH@HBBBBBBBNNMMMMMMRD@@@@NNNNRR@@Y!)>\)||||/|
+^<||||""||||||<*x)<"^^^""""|<<<lbBRRRRRRRRRRRRNDOXVjIcvIVFffJll[tju2hPOHBBOoooLLuJ6mBMNBNMMMRRgF2hXX4hX4XA@NRR6*??>\)))
+;i|"||<<11"|<<%rx/"""""|||<<rVRRRRRRRRRRRRRNY6F2fffFF6mFJnf22eiLT#TLLJmmmm2f#e!!![eTfgVV2FX@#jzzCCLTTTTyymm4bNRRN1rjn#c
+^i1%i%is1o\s!s!?v\2""||<lDMMMRMRRRRRRRRRNX2JTLLLTTTLnJ2fJJJnn#)TnTfT11jJ22F2fTL7e[eLT22dJ#YX*}]]]]}1CyTymmm44b@RRl*xr><
+%*YGJ2Gf@@&NNNDtsI<Jcx<ONMMMMMMMMRRRRROFfT7a]!!!!**[jTnLnLLjo1%ennnLu711jTFF2wTT7a7Tww24qg%s]]]]}}}wcFC4444b@RN@T||"))|
+v5hr}rrCd&6E@@@!j?6ri)HBBBBBBBBBBBBBNO2JTuzzzoo1]]1oaaee11[[!rrceIv\|cTjooff22fwL7eTJJwqYAszz71}}II}eTXbANNRDYI\/|///|/
+JeF5[[!?[md5je5nminhhbBDDDDDDDDDDDDDBDP2fLLTT#Tjjjo1ooLLL777[\lv[e7*x))oo1jTfwwffwTJ2Fqq@XawjI}IIIIIojdN&gw>|||||//////
+J6&v}[mYGYmgK&Zj{[ng2HHDDDDDDDDDDDDDDHH$8bV2JTTJTTjjTTTTTTTTe7*/{ejTfTjJTj[1f#ffff22qYY@Nq{s}}IIIIjjjjn@yxxvvvvvvc}?e[[
+65jeJ5jwd&KK&ZZ55ngCGDHDDDDDDDDDDDDDDDDDDHB1{[eT222wTT1)%LJTeu7x\{enTT2mF2L1L#JJww2YONNRNJI}}}IIjjnnnnFAZ[e!r}!ej#wFe!e
+}&d#meJwZmdZZE6wdmgPHDDDDDDDDDDDDDDDDDDDDH8/)///)o/))))/!#Juau#ev)\e2FmmF2JTTuuj*x<)sxcxoT{{{{{{ssr{{T4gW!e##JwmmmhPPPP
+?ZhFZ#jwj5Z6d6eJj[g$DDDDDDDDDDDDDDDDDDDDDB1/)//=1v////=)#2JTL2wT![e\*6F22fJJ*<<<soJmNRRRX!)lrrrrlrrrsagAWZZPPPPhF####ee
+}wZd#JjJ55eeoo}r}CeHHHHHHHHHDDDDDDDDHHHDDB)\\/=^z)/""/^1wwwJL22wL!T#)<!j[r<<IuuuuJ2VNRRRRD>)l**l[uIuewyA@WZFFhF##ee#eee
+?nm&Z6Zdoe!on}r{{ekHHDDDDDDDDDDDHHHKHHDDDB/\)/^1F//"///#wwwJTJ2FTeuf#%//sjjojTJJJJfmXRRRRRVvxcs*ssrrr%vjANAvi>>>\>v>v\\
+**nmmKgmdoe}rcrr*1&HHHHHHHHHHHHHHHKKKKKKHB/\"=^vc/=""/)#wwww#Jf2wtt2ffu/c7###nnnTJJFXNRRRRRuclcc!slx!v>cugYI%)>>>Itjj1!
+%%[nmg5K5n}}nCerde$HHHHHHHHHHHHH$$$$$KKKHB/\"^^C)/=///)#wwww#JTeL[[ewffx\*f22JTTJuuJm@RRRRRRf[Ilc*ss1*\>J!au1gZWWNNNNNN
+<xemgCnEKKog}}w5C2$HHHHKKHHKKKK$$UU$KKKKKBs))^)z//////)#wwwwJ71I[[[?I#w#/>F22JJ5dddP8RRRRRRRRD[{lxIr>>v>%%%*taF4ZAWNNNN
+>v{me55nJAKK@w&@K@$$HHDHH$$$$$UUUU$$KKKKKDT)/^1C)==///v#wwJJJTLwJTT#wj?er\TFmddddd5oJ@NN#e6@NR@Isx)!1v\\>>i%c{wAAgbNAFY
+>v{jKWWWWWW@@WWWK$$$$HHK$$U$UU&UUUU$KKKKKDV//)}o)===/=)jJJJJTTJwwJTu##fnI*^2hdddu<"<sojsrrlrIo#xv)\scrr>iiixl1IagAAgFbb
+ixr?nEYYg6J5666gO$UU$HH$UUUUU&&UUUU$KKKHHHO)/{#1}====^/zTTLLLTJJJJw#uTT#wwf[hdddox||//|))xcx1bO*>s|*|/|||<\vr[n[n?YZNWZ
+cccccrrrrrrr}[oehUUUUUUUUUU&&&&UUU$$$$$$$$8%/]1*}/===^+]LL77LTTTTJJJwf2fw##2mh55Jor)<<<\>)))VB6li%is<*\|>%))v[owwEE@Z@d
+cccccrrr}}}[[oCg$UUUU&&&&&&&&&UUU$$$$$$$$$8n/]]cv/===^+saaaa7uLuLLuJff2fgXT1w2sLLo1*xvvvcs{!JnnJj<rCCn5[cccv{wJd5Z@&@Z6
+o[ojeJJe!J55hh6g$UUUU&&&&&&&&&&UUUUU$$UUU&8o/j]ev/===^+\s![a7uLL77Lnf2FgYz)}}Fv))vvewFqg6E6&Ed6&g;dZwje!!oooCJJ5w6wjoo}
+j5JJ##JJ###!e#JhU&U&&&&&&&&&UUUUUUUUUU&&&k&s\7T1///=^^)/)r![7LL7777TwwwF))\/ehC1">>r#TmY@Z&PZEdwo/?}rrrrrrrrrr}}{rrrrrr
+jw5e!e##hFhJ##CUUUU&&&&&&&&UUUUUUUUUU&&&kkZr{Tz*)//=+/*[i%!a7777LuT2Fqg+\>>/{Lz1\>>r#E&ZPmjee[?}v>*?}[[oo?}}}}}}}}}}}}}
+wJ#J5hhdhwJJJJhUUUUU&&&&&&&UUUUUUUUUU&&&kZP}raT{+//=/v[as%*a777LTw26Fq))>%>\\z1Cr\>rbEmJeJj[[on2x%#Cnje[!**{}[[oo[[[[[[
+5JwJeeee!ree[e5ZU&UU&&&&&&&UUUUUUUUU&&&kkZZJ}[%jv//=/){Te%rsa7LT#F6gVI)/\%%\)}hCr>>rAwwjjnnnJn!!%)**?!?*!**srr{{{{rr**!
+[?[jj5JJ6Jw55g@&Pdh$$&k&&&&&UUUUUUU&&kkkZZZn)jjc/////)%r*eic!LTf26mVF\/=">%>"o#Fo\>1y66Jj[!**?**%)ss****???*?**??*s****
+1!!??ejnnnwnnh$UU$$d&Ukk&&&&UUUUUU&&&kkkkk8j}TJ#///=+)))%rsIrLw2F6mXe%)^/"%%\/]zL%%r{{**ss***s*sx/sssss*cls?!!I*ss**sss
+I!******}rrseZUU&&kk5hkkk&&&UUUUUU&U$U$&&5sx)zz{^=/=+))%rrI[TrT22f2Fr%%+=">%>\o#Lr>rsrlxclrrsrrrx/ss*II?[?*s*II*{*I![[!
+lllcclxxxcll5kk&&hd&&kk5kk&&UU$$$$&&Lx)vv%%s\e*e+=/=^+)rr*I!nwIeuTT1rs{)=/>%>)cohF%crllssssss**j[/uLu7uL7e7eef2mm#uwf#w
+cccccxllccxlO&&&&5Z&k5&&h5Z&$$$h1!*r%i%lr!aToj#v+^^^^^/rs{IIjfe[[LL!ss1+\\>"""\rL#c{I??!?!*I?!1es)TJLTwt!1e7ejuV2#e[edO
+xxccxxccccclrr1d&&&&d5&&&kdhOJ1[!!{r%%s[au#2roze)^^^^^/%rs*I1jr{%%?[I!r^/""""">>z]#Fg2FFFjta?e71vv[[[!I*rrrI***srIsI!TV
+rrlccccccl)*o[!1o5&&&5Zkd&&PJmo[1!IrllIa7T##)1j*^^^^^^+)cllr!1%%ciIIr%)^^=/"//>>\FjXgg4gyuuuTJLn{rqXw22LI[u**xxx))vxs**
+cccrr***!I*I[[1jLLJPO&kZ5&&555oe[[!#w!IeeLJJ)}ze+^^^^^^/%rrsI1%>%lI**ss\//+==">\c##AAY4wFg4A&&Y&2)@&Y4F2Le1[*ccccccrrr*
+*****II**II!III![ooouJOZZ&P5huLo[!wggF*[e7Tsc}j}+^^^^^^^)**rrl{{rl{I*I!Tzozv/\\\/1yyq44YA@A@NAY&g\22#Toa!rcxxccrlx*I[11
+clllllllcc**![ef2w#VXVV&&&ZJJuue[[&##Ta!!oz/{vec^^^^^^^^+)%%%lll%>l!rrrr%%r)=""//{J4AXY@&&&4ZgF7w\[!rrlsrllcrscc*{{{{{s
+I[[[I!I**rr*![[sIt!III*1bZ5Jjjn[1F4r*1e]!a1+voov^^^^^^^^)%%%%%%rv%%%%%%)^^^^=///=^2#w4qFJao[!!srr\ixs!sxsss**ss{*{!I*{I
+#!IIs*ss*I*[![Iss*r***!r1JJoofe[6&2r{*zu]a]+)11c^^^^^^^^{sc%%c%>>>%c%clr+^^^====//j!I![[t!e[!!e{xj\c!rrr?!IIIeIeu2qqqwF
+rrccrxxl*I*s*!**lIr**cx*22uoLe1T2mIrlI2o!]!+{1vv^^^^^^^^r2I{lllv>%{lllrs)^^^==///^#[at[[Irt[t!I![r/\I**II*r?**II*rItI![
+xxrxxxxxclxlllvvx*))vrsoj1!1fffFVerrsIJrr!]+)1{)^^^^^^^^{w2wgg%l>\r{lrsIc+^^^^///=1a!t!!??I*?*I!II<)ssr*rcvr*rr%%c{I!!t
+x*srsrrrxxrrrrsscxvxxx%xrrr*2JFbTxxx%cllcr*+)1z)^^^^===+!T22q@o%\\>*r*I!])^^^^==//)o[[Ir*Iee![!I!1</**r**rr*r*IteTjL#yy
+%%rrlrrrxvxxrIIrrrrxvxxcrrl!2JmO*xr***[7uu/++}1^^^^^^=^1YA22q@!i\>iI*I![*/^^^^==/"c}I%crrr*****r**)\lsr****rrIewwtu4TTT
+rl%v%vrr%cxrrrrx**I**II???*L2fVOcr*I?IF4Xh++)zc/^^^^^^^XA42w2O7i\ilIII[!\^^^^^^^=/v*rII*!?*?!7rsrsc<xs*?!eeeTLLj1w1juT7
+))%vvc%r****!!II*I***srslcx2fFVXs{rcTTu#2v///c===^^^^^^ghF2w2dd%ii>*?![!+^)^=====/)]I[[!ete[?[!*!Is\x!1!??I[tatLJJattjL
+>vvr%%vvcc%%%%xlIrrrlcrrc)*2JmVbxrr*II!o#+///))/=^^^^^^#r2w##22crii*III\^+)======/)sl*I[t**[II*I**!*\1[?[aequaLujt1?ttt
+%%vl%v>>)vvll*llrlcr*llrrofJJ2mO[s?t{auoj^/=/=///////+vzTwTTuLw@e!I*Is%\/+)/==////)*s*rrslI[lrr%lvr[;?I{IIrrlr{{{rclrr{
+c%lllrcletrt****rrlllllrrTnjLT2XeI?tttIoe+))/====/////v!!TTTL7w&T!I**r%rs!e)///////v\%l**sslr)>))v>)/)//>v>>?*%i>%%rr%I
+*rrrr*{{{rlllr{I*rrrrlrr*jooonFXJj1uwwoz])))====////))voTTTu7eTOgee**rcl!or)+/////)%lvvci|%cs*sv%vlr\\clrrrrv)lcclr?rlv
+I**{rlr*I?**I*I?I?I!11t!eLLjLfXXZAAZZYF2{v{{v^^^+/)/)))#go7aIrTYO7L7??*cr[%{s*r%%%icivl*srcc**?Irlr*c/ls*clrrrr*rrrr**I
+***lIII1!IIII1jJuFwwJqyJeIs*jFOAYgZZgZZ4ZYFZ4!)\))}+)++2T%ii>\i2dfe7e1?llt1!I{!III{Ir**I!rcrlllrrrcrs|clrlrlrrs**lreJFg
+r{*?Ia1jjj11wwJaFw61?jqiv)\)rwYX4ggZYyYYYgZZF[c%rewrrrl{r!uo%\%oJuwTee!s*t!}!I{I!*{r%crr%%lsrli>rrxcx"x**xx*{ttt[J2Fggg
+!tt?1jjtaa1xl{lI{{cu2J{\\^/)sIa#FFwy4ZgwoTuI{?*cIewLtuwawuoTuoaujIjujo[*s*[rxxclr*rlccc%*rlr**llxx%vx"c**x!JFujwFqFJJFw
+eI!l{{l{l{lcccccl{ccc%%vxx)xrIa!{!I!llII!!ajJIrlIeJuJuwujJaouyyy1uw#7o[*s*1rxvxxl%v%c%cxrl%scv%%lrlr*/)*Iej1tTjjuwjyujw
+?trrlcccrI[!t1ja{!I?{cxlvvcl[1JwFyFgFgwwua11ulccse#wJjau1jJwuaI!I{{?jo!*ss*!%%%%%%%cv%cccrs%*s*rr%rrs^sI!rrl{*ccl1juaTu
+%lr??euwTLjIlxi>vvvvvvixrrr}?!?!111wJajaa111{%vvc?ufLj11a11!III{rcc!7oIlxr*I%iivv%vvvvvvcrccl%crclrs?;**IlcvvrvviivIII!
+!lll%iii>iii><<>v>vvvvvrvvvvv>x}}l}111I11{llcv)v%se#uI}lIllllc%i>>>1oe*cvvcrrc>>v%rlc%vvcl*srrrl*![?*^*!eI??Ircic!rl[II
+ii>>>>>>>))))i>>)><>>>vvvivxlll{!1jj1!1}!!I{i>)))v*o7ccc%%ii%%ixxlx*[IlccsIeTc%v%clc%v%clx%rII**lI*rc/)%!{{l{{{It{rc%lr
+))))>>>>>>))>)>>)v\vv>vvvr{I1I?1111!!}rrr}r}I**rxxc1siiiiiiii>iicc%>I[[1oLuuf*v)%%>\\>>iiiv%%%v>irrs1^rrllrlxvxlxxvx%lc
+><\\>>>>)))>>>>>>v<vvx*!rrrl{IIxvvvvx>>ivii!e111111j%%iii>>>>%>>%%%%x1[1oLJoLJ!sl)%i%%ivvvv)>>)/|r[ex/xlcxxxvvxvv>v<)>>
+\<><>>\\\<<\<<<<<\\vvvvvvv><vvvvv>>\>>>i>>l1[!I11[oj>>>>ix>>ixii%%%s)!!![!!lxxxx%iiiv)))\\|||||/|I%>\/>%l%%x)<\|\%i<>%)
+||<<<\\\\\<<<>\<\\\>><>><<\\<>>\\<\\>>>>>\\xc<<cxr*[!i|>>>>\\>\\>ii\<|^/|||%^<xs%)vv)>>>>>>>>>>s?%>\|;)%>i>|>\|/>i\>>\<
+<<\\\\\\\\\<<>>>>>><\\\\\\\\\<<\<>\\|||)\||)/;^||||\)|\>>>\\\\||\\\)^//^"|<)><<)>\<<>><>>>))**?sii%%%;|)i>>\\>>i%i)>)ii
+`````````````````````  `````````````` ````  `````````````` ``````````````````````   ```````````````````````````````````
+%

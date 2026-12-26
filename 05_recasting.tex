@@ -1,0 +1,796 @@
+
+% El objetivo de esta sección es describir el procedimiento empleado para reinterpretar los límites de DELPHI sobre neutrinos pesados. Para ello se calcula, para cada valor de la masa del HNL, el número esperado de eventos de señal en función de la mezcla activo-estéril. Este número se compara con el límite experimental correspondiente para obtener una cota sobre \(|U|^2\).
+
+% \section{Producción de HNLs asociadas a la desintegración del bosón Z}
+% \colorbox{red}{MOVER A FENOMENOLOGÍA?}
+% En el rango de masas considerado en este trabajo, una de las formas principales de producir neutrinos pesados en un colisionador leptónico como LEP es mediante desintegraciones del bosón $Z$. En particular, el proceso de mayor interés para la interpretación del análisis de DELPHI es 
+% $$ Z \to N_I \nu_\alpha$$
+
+% Donde $N_i$ representa el neutrino pesado (en este trabajo $I = 4,5$) o HNL (por sus siglas en inglés) y $\nu_\alpha$ un neutrino ligero con sabor leptónico $\alpha = e, \mu, \tau$. \colorbox{red}{ESTO YA LO HE PUESTO ANTES?} La producción de los diferentes estados pesados se da ya que no son completamente estériles una vez que se mezclan con los neutrinos activos del Modelo Estándar. Aunque un $N_i$ no posee acoplamientos gauge de manera directa, la diagonalización de la matriz de masas induce pequeñas componentes activas en los estados pesados, lo que permite la interacción con los bosones $W^{\pm}, Z$ y $h$.\\
+
+% La corriente neutra leptónica del Modelo Estándar escrita en la base de sabor viene dada por:
+% \begin{equation}
+% \mathcal{L}_{\rm NC}
+% \supset
+% -\frac{g}{2c_W}
+% Z_\mu
+% \sum_{\alpha=e,\mu,\tau}
+% \overline{\nu_{\alpha L}}\gamma^\mu \nu_{\alpha L},
+% \end{equation}
+
+% Donde $g$ es la constante de acoplamiento débil y  $c_W = \cos(\theta_W)$ siendo $\theta_W$ el ángulo de Weinberg. Al pasar a la base de masas, los campos de sabor pueden escribirse esquemáticamente como
+
+% \begin{equation}
+% \nu_{\alpha L}
+% =
+% \sum_{i=1}^{3} U_{\alpha i}\,\nu_{iL}
+% +
+% \sum_{I=4}^5 U_{\alpha I}\,N_{iL}.
+% \end{equation}
+
+% Aquí $U_{\alpha i}$ describe la mezcla de los neutrinos ligeros mientras que $U_{\alpha I}$ parametriza la mezcla entre los sabores activos y los neutrinos pesados. Sustituyendo esta expresión en la corriente neutra aparecen términos que acoplan a un neutrino ligero con un HNL, además de los acoplamientos entre neutrinos ligeros que describe el Modelo Estándar. Estos términos son los responsables del proceso de interés de nuestro análisis.\\
+
+% La parte relevante del Lagrangiano puede escribirse como
+
+% \begin{equation}
+% \mathcal{L}_{Z\nu N}
+% =
+% -\frac{g}{2c_W}
+% Z_\mu
+% \sum_{i,I}
+% C_{iI}\,
+% \overline{\nu_i}
+% \gamma^\mu P_L
+% N_I
+% +
+% \text{h.c.},
+% \end{equation}
+
+% donde $P_L = (1-\gamma^5)/2$ es el proyector quiral izquierdo y
+
+% \begin{equation}
+%     C_{iI} = \sum_{\alpha = e,\mu,\tau} U_{\alpha i}^* U_{\alpha I}
+% \end{equation}
+% Por tanto, la amplitud de producción está suprimida por la mezcla con el neutrino pesado. En el límite en el que las mezclas con los estados pesados son pequeñas y sumando sobre los neutrinos ligeros no observados en el estado final, se obtiene aproximadamente
+
+% \begin{equation}
+% \sum_{i=1}^{3} |C_{iI}|^2
+% \simeq
+% \sum_{\alpha=e,\mu,\tau}
+% |U_{\alpha I}|^2.
+% \end{equation}
+
+% Esto nos puede motivar para definir la mezcla total de $N_I$ como
+
+% \begin{equation}
+% |U_I|^2
+% \equiv
+% \sum_{\alpha=e,\mu,\tau}
+% |U_{\alpha I}|^2.
+% \end{equation}
+
+% Esta cantidad controla la tasa de producción de neutrinos pesados en desintegraciones del bosón $Z$. Esto tiene como consecuencia que, a priemr orden, la producción depende de la suma de las mezclas con los tres sabores leptónicos, pero no de cómo se reparte dicha mezcla entre el electrón, el muón o el tau. La composición de sabor será aún así relevante en las desintegraciones del HNL ya que determina distintos branching ratios y la anchura total.\\
+
+% La anchura parcial para la desintegración de un bosón $Z$ en un HNL de masa $m_N$ y un neutrino ligero puede escribirse en la forma
+
+% \begin{equation}
+% \Gamma(Z\to N_I\nu)
+% =
+% \Gamma(Z\to \nu\bar{\nu})_{\rm SM}
+% \,|U_I|^2\,
+% \rho_Z(m_N),
+% \end{equation}
+
+% donde \(\Gamma(Z\to \nu\bar{\nu})_{\rm SM}\) es la anchura parcial del \(Z\) a un único sabor de neutrino ligero en el Modelo Estándar y 
+% \begin{equation}
+% \rho_Z(m_N)
+% =
+% \left(1-\frac{m_N^2}{m_Z^2}\right)^2
+% \left(1+\frac{m_N^2}{2m_Z^2}\right)
+% \end{equation}
+
+% es el factor cinemático asociado a la masa finita del HNL. Este factor tiende a 1 en el límite \(m_N\ll m_Z\) y se anula cuando $m_N \to m_Z$, reflejando el cierre cinemático de la desintegración. (PAPER ppe-96-195 ec.1)\\
+
+% De forma equivalente el branching ratio de producción se puede escribir como
+
+% \begin{equation}
+% \mathrm{BR}(Z\to N_I\nu)
+% =
+% \mathrm{BR}(Z\to \nu\bar{\nu})_{\rm SM}
+% \,|U_I|^2\,
+% \rho_Z(m_N).
+% \end{equation}
+
+% Donde $BR(Z \to \nu \bar{\nu}) = 0.063$. Esta expresión muestra explícitamente que la producción del HNL escala linealmente con la mezcla total $|U_I|^2$. Sin embargo, el número final de eventos observables no cumple ese comportamiento ya que la probabilidad de que el HNL decaiga dentro del detector depende de su vida media, y esta también está controlada por la mezcla con el neutrino pesado.\\
+
+% % La cinemática de la producción resulta también relevante para calcular la longitud de decaimiento del HNL en el sistema laboratorio. En el sistema de referencia del bosón $Z$, que constituye una buena aproximación para los datos tomados en la resonancia del $Z$ en LEP, la energía del HNL viene dada por
+
+% % \begin{equation}
+% % E_I
+% % =
+% % \frac{m_Z^2+m_I^2}{2m_Z},
+% % \end{equation}
+
+% % mientras que su momento es 
+% % \begin{equation}
+% % |\vec{p}_I|
+% % =
+% % \frac{m_Z^2-m_I^2}{2m_Z}.
+% % \end{equation}
+
+% % Por tanto, el boost se puede escribir como
+
+% % \begin{equation}
+% % \gamma_I
+% % =
+% % \frac{E_I}{m_I}
+% % =
+% % \frac{m_Z^2+m_I^2}{2m_Zm_I},
+% % \end{equation}
+
+% % y 
+
+% % \begin{equation}
+% % \beta_I\gamma_I
+% % =
+% % \frac{|\vec{p}_I|}{m_I}
+% % =
+% % \frac{m_Z^2-m_I^2}{2m_Zm_I}.
+% % \end{equation}
+
+% Para la reproducción de las curvas de DELPHI se emplea la parametrización de la longitud de decaimiento utilizada en el análisis experimental, $L\simeq\frac{3}{|U|^2 m_N^6}$. Esta parametrización incorpora de forma efectiva la dependencia de la vida media con la masa y la mezcla.\\
+
+% El número total de HNLs producidos en la muestra experimental se obtiene multiplicando el branching ratio anterior por el número efectivo de bosones $Z$ producidos. En el caso de DELPHI, el análisis se basa en una muestra de desintegraciones hadrónicas del bosón $Z$. Por ello, al utilizar la normalización experimental debe distinguirse entre el número de desintegraciones hadrónicas observadas y el número total de bosones $Z$ producidos. Si el análisis proporciona un número de eventos hadrónicos $N_Z^{\rm had}$, puede estimarse el número total mediante
+
+% \begin{equation}
+% N_Z
+% \simeq
+% \frac{N_Z^{\rm had}}{\mathrm{BR}(Z\to \text{hadrons})}.
+% \end{equation}
+
+% Esta conversión afecta únicamente a la normalización global del número esperado de eventos y, por tanto, al límite final sobre la mezcla.\\
+
+% % En escenarios con dos HNLs, como los considerados en este trabajo, cada estado pesado contribuye de forma similar
+
+% % \[
+% % \mathrm{BR}(Z\to N_4\nu)
+% % =
+% % \mathrm{BR}(Z\to \nu\bar{\nu})_{\rm SM}
+% % \,|U_4|^2\,
+% % \rho_Z(m_4),
+% % \]
+% % \[
+% % \mathrm{BR}(Z\to N_5\nu)
+% % =
+% % \mathrm{BR}(Z\to \nu\bar{\nu})_{\rm SM}
+% % \,|U_5|^2\,
+% % \rho_Z(m_5).
+% % \]
+
+% % Si ambos estados son cinemáticamente accesibles y pueden tratarse como contribuciones independientes, el número total de eventos de señal será la suma de las contribuciones de $N_4$ y $N_5$:
+
+% % \[
+% % N_{\rm sig}^{\rm tot}
+% % =
+% % N_{\rm sig}^{(4)}
+% % +
+% % N_{\rm sig}^{(5)}.
+% % \]
+
+% % Esta aproximación es correcta siempre que no se incluyan efectos de interferencia, oscilaciones entre HNLs casi degenerados o correlaciones experimentales que permitan diferenciar ambos estados. En este trabajo se adopta dicha aproximación, de modo que cada HNL se produce y decae dependiendo de su propia masa, mezcla total, anchura y branching ratio.\\
+
+% En resumen, la producción de HNLs en desintegraciones del bosón $Z$ está determinada por tres ingredientes principales: la mezcla total $|U_I|^2$, que controla la intensidad del acoplamiento débil efectivo; el factor cinemático $\rho_Z(m_N)$ que incorpora la supresión por la masa del HNL y la normalización experimental $N_Z$ que fija el número de bosones $Z$. Estos elementos constituyen el primer paso del recasting, al que posteriormente se incorporarán las probabilidades de desintegración del HNL, los branching ratios de sus canales visibles y las eficiencias experimentales de DELPHI.
+
+% \section{Cálculo de branching ratios y anchura total}
+
+% Una vez producido en la desintegración del bosón \(Z\), el HNL puede decaer a distintos estados finales mediante sus acoplamientos efectivos con los bosones electrodébiles. Estos acoplamientos aparecen como consecuencia de la mezcla entre el neutrino ligero y pesado y están suprimidos por los elementos de mezcla \(U_{\alpha I}\). En el rango de masas relevante para este trabajo, los HNLs producidos en desintegraciones del bosón \(Z\) satisfacen \(m_N<m_Z\). Para gran parte de este intervalo de masas, sus desintegraciones pueden describirse mediante procesos de tres cuerpos mediados por bosones \(W\) y \(Z\) virtuales. Los canales se pueden clasificar en dos grupos principales: canales leptónicos y canales semileptónicos. Los primeros contienen únicamente leptones cargados y neutrinos ligeros en el estado final, mientras que los segundos contienen quarks que experimentalmente dan lugar a estados hadrónicos.\\
+
+% La anchura total del HNL \(N_I\) se define como la suma de todas las anchuras parciales cinemáticamente permitidas,
+% \begin{equation}
+% \Gamma_I
+% \equiv
+% \Gamma(N_I)
+% =
+% \sum_X \Gamma(N_I\to X),
+% \end{equation}
+% donde \(X\) recorre todos los estados finales accesibles. A partir de esta anchura total, el branching ratio de un canal concreto se define como
+% \begin{equation}
+% \mathrm{BR}(N_I\to X)
+% =
+% \frac{\Gamma(N_I\to X)}{\Gamma_I}.
+% \end{equation}
+% Esta definición es la que se utiliza en la implementación numérica del recasting. Por tanto, cualquier modificación en las anchuras parciales, ya sea debida a umbrales cinemáticos o a diferencias entre sabores, afecta no solo al canal correspondiente, sino también a todos los branching ratios a través de la anchura total.\\
+
+% Los canales leptónicos relevantes pueden dividirse en
+% \[
+% N_I \to \nu_\alpha \nu_\beta \bar{\nu}_\beta,
+% \]
+% \[
+% N_I \to \nu_\alpha \ell_\beta^- \ell_\beta^+,
+% \]
+% \[
+% N_I \to \ell_\alpha^- \ell_\beta^+ \nu_\beta,
+% \]
+% junto con los canales conjugados correspondientes en el caso de un HNL de Majorana. El primer canal está mediado por corriente neutra y contiene tres neutrinos ligeros en el estado final. El segundo también recibe contribuciones de corriente neutra y, dependiendo de los sabores involucrados, puede recibir además contribuciones de corriente cargada. El tercer canal está mediado por corriente cargada y contiene un leptón cargado asociado al sabor con el que mezcla el HNL.\\
+
+% Los canales semileptónicos se pueden escribir como
+% \[
+% N_I \to \nu_\alpha q \bar q,
+% \]
+% \[
+% N_I \to \ell_\alpha^- q \bar q',
+% \]
+% de nuevo junto con los canales conjugados si \(N_I\) es de Majorana. El primer tipo procede de corrientes neutras mediadas por un \(Z\) virtual, mientras que el segundo procede de corrientes cargadas mediadas por un \(W\) virtual. Desde el punto de vista experimental, estos canales son muy relevantes porque dan lugar a estados finales con hadrones, que tienen una probabilidad significativa de ser reconstruidos en el detector. De hecho, en el análisis de DELPHI los canales hadrónicos desempeñan un papel central en la sensibilidad a HNLs producidos en desintegraciones del bosón \(Z\).\\
+
+% En la aproximación de baja energía, válida cuando el mediador electrodébil puede integrarse y las masas externas son pequeñas frente a \(m_W\) y \(m_Z\), las amplitudes de desintegración se pueden escribir en términos de operadores efectivos de cuatro fermiones. Por ejemplo, una desintegración leptónica mediada por corriente cargada tiene una estructura genérica del tipo
+% \begin{equation}
+% \mathcal{M}_{\rm CC}
+% \propto
+% G_F U_{\alpha I}
+% \left[
+% \overline{u}_{\ell_\alpha}\gamma^\mu P_L u_{N_I}
+% \right]
+% \left[
+% \overline{u}_{\nu_\beta}\gamma_\mu P_L v_{\ell_\beta}
+% \right],
+% \end{equation}
+% mientras que una desintegración mediada por corriente neutra tiene la forma
+% \begin{equation}
+% \mathcal{M}_{\rm NC}
+% \propto
+% G_F U_{\alpha I}
+% \left[
+% \overline{u}_{\nu_\alpha}\gamma^\mu P_L u_{N_I}
+% \right]
+% \left[
+% \overline{f}\gamma_\mu(g_L^f P_L+g_R^f P_R) f
+% \right].
+% \end{equation}
+% Aquí \(G_F\) es la constante de Fermi, \(P_{L,R}\) son los proyectores quirales y \(g_L^f\), \(g_R^f\) son los acoplamientos quirales del fermión \(f\) al bosón \(Z\). Estas expresiones muestran explícitamente que las amplitudes son proporcionales a un elemento de mezcla \(U_{\alpha I}\). Por tanto, las anchuras parciales son proporcionales a \(|U_{\alpha I}|^2\), salvo posibles términos de interferencia cuando un mismo estado final puede producirse mediante corriente cargada y corriente neutra.\\
+
+% En el límite en que las masas de los fermiones finales pueden despreciarse, las anchuras de tres cuerpos tienen una dependencia dominante de la forma
+% \[
+% \Gamma(N_I\to X)
+% \sim
+% G_F^2 m_N^5 |U_{\alpha I}|^2
+% \times C_X,
+% \]
+% donde \(C_X\) es un coeficiente adimensional que depende del canal considerado, de los acoplamientos electrodébiles, de factores de color en canales hadrónicos y, cuando se involucran los quarks, de elementos de la matriz CKM. Esta dependencia en \(m_N^5\) es propia de las desintegraciones débiles de tres cuerpos y tiene una consecuencia importante: pequeñas variaciones de la masa del HNL producen cambios significativos en su anchura total y, por tanto, en su vida media.\\
+
+% La anchura total se construye sumando las contribuciones de todos los sabores y canales,
+% \begin{equation}
+% \Gamma_I
+% =
+% \sum_{\alpha}
+% |U_{\alpha I}|^2
+% \,
+% \Gamma_\alpha(m_N),
+% \end{equation}
+% donde \(\Gamma_\alpha(m_N)\) representa la contribución a la anchura por unidad de mezcla con el sabor \(\alpha\). \colorbox{red}{ESTO ES REDUNDANTE CON LA DEFINICION DE LOS BENCHAMRKS?} En el caso idealizado en el que todos los sabores fueran equivalentes y todas las masas finales pudieran despreciarse, las funciones \(\Gamma_e(m_N)\), \(\Gamma_\mu(m_N)\) y \(\Gamma_\tau(m_N)\) serían aproximadamente iguales. Sin embargo, en el rango de masas de interés esto no siempre ocurre. En particular, los canales con leptones \(\tau\) en el estado final se cierran o se suprimen cuando \(m_N\) no es suficientemente grande para producirlos. Por esta razón, la composición de sabor del HNL puede modificar tanto la anchura total como los branching ratios, especialmente a masas bajas.\\
+
+
+% Para el recasting de DELPHI resulta especialmente útil agrupar los canales de desintegración en las mismas categorías experimentales consideradas en el análisis original. En lugar de trabajar con cada canal microscópico por separado, se definen branching ratios inclusivos para las topologías relevantes:
+% \[
+% \mathrm{BR}_{3\nu}
+% =
+% \mathrm{BR}(N_I\to \nu\nu\bar{\nu}),
+% \]
+% \[
+% \mathrm{BR}_{\nu \ell\ell}
+% =
+% \sum_{\ell=e,\mu,\tau}
+% \mathrm{BR}(N_I\to \nu \ell^+\ell^-),
+% \]
+% \[
+% \mathrm{BR}_{\nu q q}
+% =
+% \sum_q
+% \mathrm{BR}(N_I\to \nu q\bar q),
+% \]
+% \[
+% \mathrm{BR}_{\ell q q'}
+% =
+% \sum_{\ell,q,q'}
+% \mathrm{BR}(N_I\to \ell^- q\bar q')
+% +
+% \mathrm{BR}(N_I\to \ell^+ q \bar q').
+% \]
+% La separación entre canales invisibles, leptónicos visibles y semileptónicos permite conectar directamente el cálculo teórico con las eficiencias experimentales digitalizadas de DELPHI. En particular, los canales completamente invisibles no contribuyen directamente a una señal desplazada visible, mientras que los canales con leptones cargados o hadrones sí pueden dejar actividad reconstruible en el detector.\\
+
+% En la aproximación de masas finales despreciables, los branching ratios inclusivos tienden a valores aproximadamente constantes. Esta es la razón por la que DELPHI pudo utilizar valores efectivos para las fracciones de decaimiento en diferentes topologías. En este trabajo se ha comprobado que, en dicho límite, los branching ratios calculados reproducen razonablemente las fracciones empleadas por DELPHI \colorbox{red}{REFERNCIA}. Tras el cálculo se obtienen valores del orden de
+% \[
+% \mathrm{BR}(N\to 3\nu)\simeq 0.061,
+% \]
+% \[
+% \mathrm{BR}(N\to \nu\ell\ell)\simeq 0.24,
+% \]
+% \[
+% \mathrm{BR}(N\to \nu q q)\simeq 0.154,
+% \]
+% \[
+% \mathrm{BR}(N\to \ell q q')\simeq 0.547.
+% \]
+% Estos valores son cercanos a los utilizados en el análisis de DELPHI, que toma fracciones efectivas aproximadamente constantes para los canales invisibles, leptónicos y hadrónicos. La comparación no debe interpretarse como una igualdad exacta, ya que depende de las convenciones empleadas para agrupar canales, del tratamiento de los sabores leptónicos, de los canales conjugados y de las aproximaciones hechas para los estados hadrónicos. No obstante, la concordancia en el orden de magnitud justifica el uso de este cálculo como punto de partida para estudiar desviaciones respecto a las hipótesis originales. \colorbox{red}{Además, se observa una discrepancia con el paper [77] del paper de Pilar y Enrique}\\
+
+% Una diferencia importante entre el tratamiento simplificado y el cálculo empleado en el recasting es que, en este último, los branching ratios pueden depender explícitamente de la masa del HNL. Esta dependencia aparece por varias razones. En primer lugar, los umbrales cinemáticos hacen que ciertos canales se abran o se cierren al variar \(m_N\). En segundo lugar, las masas de los leptones cargados, especialmente la del \(\tau\), pueden ser relevantes cuando \(m_N\) está cerca del umbral correspondiente. En tercer lugar, en el régimen de masas bajas el tratamiento inclusivo de los canales hadrónicos mediante quarks deja de ser una aproximación completamente fiable, ya que los estados físicos son mesones y resonancias hadrónicas. Por ello, los resultados en esta región deben interpretarse con más cuidado.\\
+
+% \colorbox{red}{FIGURA???}
+
+% \section{Benchmarks de sabor y escenarios con dos HNLs}
+
+% La reinterpretación de los límites de DELPHI no depende únicamente de la mezcla total del HNL con los neutrinos activos, sino también de cómo dicha mezcla se reparte entre los sabores leptónicos. La producción inclusiva de un HNL en desintegraciones del bosón \(Z\) está controlada, como ya se ha explicado anteriormente, por la ecuación \ref{eq:sumaU2}. Sin embargo, las desintegraciones del HNL dependen de los acoplamientos individuales \(U_{\alpha I}\). Por tanto, dos escenarios con el mismo valor de \(|U_I|^2\), pero con distinta composición de sabor, pueden tener anchuras parciales, branching ratios y longitudes de decaimiento diferentes.\colorbox{red}{YA DICHO???}\\
+
+% Para caracterizar esta dependencia se introducen las fracciones de sabor
+
+% \begin{equation}
+% f_{\alpha I}
+% =
+% \frac{|U_{\alpha I}|^2}
+% {|U_{eI}|^2+|U_{\mu I}|^2+|U_{\tau I}|^2},
+% \qquad
+% \alpha=e,\mu,\tau .
+% \end{equation}
+
+% Estas fracciones satisfacen
+
+% \begin{equation}
+% f_{eI}+f_{\mu I}+f_{\tau I}=1,
+% \end{equation}
+
+% por lo que cada hipótesis de mezcla puede representarse como un punto en un diagrama triangular de sabor. Los vértices del triángulo corresponden a dominancia pura de un sabor, mientras que los puntos interiores representan mezclas repartidas entre varios sabores.\\
+
+% En este trabajo se consideran, en primer lugar, benchmarks fenomenológicos simples. Estos permiten estudiar de forma controlada el efecto de cada sabor sobre el recasting. Los casos de dominancia pura vienen dados por
+
+% \[
+% (e{\rm -only}) = (1:0:0),
+% \]
+
+% \[
+% (\mu{\rm -only}) = (0:1:0),
+% \]
+
+% \[
+% (\tau{\rm -only}) = (0:0:1).
+% \]
+
+% Además, se consideran dos benchmarks con mezcla repartida entre sabores, motivados por los escenarios empleados habitualmente en la comparación con límites experimentales \colorbox{red}{REFERENCIA},
+
+% \[
+% 3a = (0:1:1),
+% \qquad
+% 3b = (1:1:1).
+% \]
+
+% En términos de fracciones normalizadas, estos dos últimos corresponden a
+
+% \[
+% 3a =
+% \left(0,\frac{1}{2},\frac{1}{2}\right),
+% \qquad
+% 3b =
+% \left(\frac{1}{3},\frac{1}{3},\frac{1}{3}\right).
+% \]
+
+% Estos benchmarks no modifican la tasa de producción para un valor fijo de \(|U|^2\), pero sí modifican las desintegraciones del HNL. Para cada benchmark se recalculan las anchuras parciales, la anchura total, los branching ratios inclusivos y la longitud de decaimiento.\\
+
+% En escenarios con dos neutrinos pesados, \(N_4\) y \(N_5\), la estructura de sabor puede estar relacionada con los acoplamientos de Yukawa del modelo. En particular, los acoplamientos de los HNLs a los sabores activos pueden expresarse mediante dos vectores de Yukawa, \(Y_\alpha\) y \(Y'_\alpha\), que determinan la mezcla de los estados pesados con los leptones cargados de sabor \(\alpha=e,\mu,\tau\). Estos vectores se construyen a partir de la matriz PMNS y dependen de la ordenación de masas de los neutrinos ligeros, de las fases leptónicas y de los parámetros propios del sector pesado.\\
+
+% De forma esquemática, los dos vectores de Yukawa pueden escribirse como combinaciones de dos columnas de la matriz PMNS, \colorbox{red}{REFERENCIA}
+
+% \begin{equation}\label{eq:YN}
+% Y_\alpha = \frac{y}{\sqrt{2}} \left(
+% \sqrt{1+\rho}\, U_{\alpha i}^{*}
+% +
+% \sqrt{1-\rho}\, U_{\alpha j}^{*} \right)
+% \end{equation}
+
+% \begin{equation}\label{eq:YNp}
+% Y'_\alpha = \frac{y'}{\sqrt{2}} \left(
+% \sqrt{1+\rho}\, U_{\alpha i}^{*}
+% -
+% \sqrt{1-\rho}\, U_{\alpha j}^{*} \right)
+% \end{equation}
+
+% donde los índices \(i,j\) dependen de la ordenación de masas considerada. Para normal ordering, las columnas relevantes son las asociadas $i = 3, j=2$, siendo el parámetro $\rho$
+
+% \begin{equation}
+%     r = \frac{|\Delta m^2_{12}|}{|\Delta m^2_{23}|}, \qquad \rho = \frac{\sqrt{1+r} - \sqrt{r}}{\sqrt{1+r} + \sqrt{r}}
+% \end{equation}
+
+% Por otro lado,para inverted ordering $i = 2, j =1$. El parámetro \(\rho\) se escribe como
+
+% \begin{equation}
+%     r = \frac{|\Delta m^2_{12}|}{|\Delta m^2_{13}|}, \qquad \rho = \frac{\sqrt{1+r} -1}{\sqrt{1+r} + 1}
+% \end{equation}
+
+
+% Tras diagonalizar el sector de masas de los neutrinos pesados, los acoplamientos físicos de \(N_4\) y \(N_5\) no coinciden directamente con \(Y_\alpha\) y \(Y'_\alpha\), sino con combinaciones lineales de ambos. Una convención puede ser
+
+% \begin{equation}
+% Y_{\alpha 4}
+% =
+% \frac{1}{\sqrt{2}}
+% \left(
+% Y_\alpha + Y'_\alpha
+% \right),
+% \end{equation}
+
+% \begin{equation}
+% Y_{\alpha 5}
+% =
+% \frac{i}{\sqrt{2}}
+% \left(
+% Y_\alpha - Y'_\alpha
+% \right).
+% \end{equation}
+
+% Los factores de fase dependen de la convención utilizada para diagonalizar la matriz de masas pesada, pero las cantidades relevantes para el análisis fenomenológico son los módulos cuadrados de las mezclas. Por tanto, las fracciones de sabor asociadas a cada HNL vienen determinadas por
+
+% \begin{equation}
+% f_{\alpha 4}
+% =
+% \frac{|Y_{\alpha 4}|^2}
+% {\sum_\beta |Y_{\beta 4}|^2},
+% \qquad
+% f_{\alpha 5}
+% =
+% \frac{|Y_{\alpha 5}|^2}
+% {\sum_\beta |Y_{\beta 5}|^2}.
+% \end{equation}
+
+% Los dos vectores de Yukawa están controlados por normalizaciones, en general distintas, \(y\) e \(y'\). Para estudiar el efecto relativo de ambas contribuciones se introduce el parámetro
+
+% \begin{equation}
+% \kappa \equiv \frac{y'}{y}.
+% \end{equation}
+
+% Al variar \(\kappa\), cambia la importancia relativa de \(Y_\alpha\) y \(Y'_\alpha\) en las combinaciones que definen los acoplamientos físicos de \(N_4\) y \(N_5\). En consecuencia, también cambian las fracciones de sabor representadas en los diagramas triangulares, como se estudiará más adelante en el trabajo. En el caso de escenarios con dos HNLs, los diagramas triangulares permiten estudiar por separado las composiciones de sabor asociadas a \(N_4\) y \(N_5\) y se seleccionan nuevos benchmarks correspondientes a estas nuevas regiones.\\
+
+% % Cuando el observable experimental no distingue entre las contribuciones de los dos estados pesados, resulta útil definir una composición efectiva de sabor combinando ambos HNLs,
+
+% % \[
+% % |U_\alpha|^2_{\rm eff}
+% % =
+% % |U_{\alpha 4}|^2+
+% % |U_{\alpha 5}|^2.
+% % \]
+
+% % La fracción efectiva de sabor queda entonces
+
+% % \[
+% % f_\alpha^{\rm eff}
+% % =
+% % \frac{
+% % |U_{\alpha 4}|^2+
+% % |U_{\alpha 5}|^2
+% % }
+% % {
+% % \sum_{\beta=e,\mu,\tau}
+% % \left(
+% % |U_{\beta 4}|^2+
+% % |U_{\beta 5}|^2
+% % \right)
+% % }.
+% % \]
+
+% \section{Eficiencias experimentales de DELPHI} 
+% \colorbox{red}{LEER DE AQUÍ PARA ABAJO}
+% El cálculo de la producción del HNL, de sus branching ratios y de su probabilidad de decaimiento dentro del detector permite estimar cuántos eventos podrían dar lugar a una señal física observable. Sin embargo, no todos los eventos de señal producidos y decaídos dentro de la región experimental son finalmente reconstruidos y seleccionados. La respuesta del detector, los criterios de reconstrucción, la identificación de partículas y los cortes del análisis reducen el número de eventos observados. Este efecto se incorpora mediante las eficiencias experimentales.\\
+
+% En el contexto del recasting, se introduce una eficiencia de selección dependiente de la masa del HNL y de la topología de desintegración, $\varepsilon_X(m_N),$
+% donde \(X\) etiqueta el canal inclusivo considerado. Esta eficiencia representa la probabilidad de que un HNL de masa \(m_N\), que decae en el canal \(X\), produzca un evento que satisfaga los criterios de selección del análisis experimental. Por tanto, la eficiencia no es una propiedad puramente teórica del modelo, sino que resume la respuesta experimental de DELPHI a una determinada topología de señal.\\
+
+% Las topologías importantes para este trabajo son las mismas que se emplean al agrupar los branching ratios del HNL. En particular, se consideran los canales leptónicos visibles y semileptónicos definidos anteriormente. Cada uno de estos canales presenta una eficiencia diferente, ya que da lugar a configuraciones experimentales distintas. Por ejemplo, un decaimiento semileptónico cargado puede producir un leptón cargado acompañado de actividad hadrónica, mientras que un canal leptónico neutro contiene pares de leptones cargados y energía invisible asociada al neutrino ligero. La capacidad del detector para reconstruir y seleccionar estos estados finales depende del número de partículas cargadas, de la energía visible, de la geometría del evento y de la distancia al punto de interacción en la que se produce el decaimiento.\\
+
+% En el análisis de DELPHI, las eficiencias se presentan en forma de curvas dependientes de la masa del neutrino pesado. Para poder incorporarlas al cálculo numérico, dichas curvas se digitalizan y se convierten en tablas de puntos $\{m_N^{(i)},\varepsilon_X^{(i)}\}$.
+% A partir de estos puntos se construye una función interpolada que permite evaluar la eficiencia para masas intermedias dentro del rango cubierto por el análisis experimental. En la implementación numérica se emplea una interpolación por tramos, de modo que para cada canal se obtiene una función $\varepsilon_X(m_N)$
+% definida en el intervalo de masas relevante.\\
+
+% Este procedimiento introduce una fuente inevitable de incertidumbre, ya que las eficiencias no se obtienen a partir de una simulación completa del detector, sino de la digitalización de las figuras publicadas. La precisión queda limitada por la resolución gráfica de las curvas originales o por la lectura de los puntos digitalizados. Aún así esta aproximación permite reproducir de forma razonable la dependencia principal de la eficiencia con la masa del HNL y es suficiente para estudiar el impacto relativo de modificar los branching ratios y la vida media dentro del recasting.\\
+
+% La eficiencia depende de la masa del HNL por razones cinemáticas. Para masas bajas, los productos de desintegración pueden ser menos energéticos o presentar menor multiplicidad visible, lo que puede reducir la eficiencia de selección. Para masas más altas, los estados finales suelen contener partículas más energéticas y mejor reconstruibles, aunque cerca del límite cinemático de producción en el \(Z\) la fase espacial disponible se reduce.\\
+
+% En este trabajo, la dependencia con la geometría asociada a la vida media se trata de forma separada mediante la probabilidad de decaimiento \(P_{\rm decay}\), descrita en la subsección anterior. Por tanto, las eficiencias \(\varepsilon_X(m_N)\) se interpretan como eficiencias asociadas a la topología experimental y a la masa del HNL, mientras que la probabilidad de que el HNL decaiga dentro de la región relevante se introduce mediante un factor. Esta separación permite escribir el número esperado de eventos como el producto de una tasa de producción, una probabilidad de decaimiento, los branching ratios y las eficiencias de selección.\\
+
+% Para combinar los distintos canales de desintegración se define una eficiencia efectiva. Si el HNL puede decaer en varios canales visibles \(X\), cada uno con branching ratio \(\mathrm{BR}(N\to X)\) y eficiencia \(\varepsilon_X(m_N)\), la eficiencia efectiva se calcula como
+% \begin{equation}
+% \varepsilon_{\rm eff}(m_N)
+% =
+% \sum_X
+% \mathrm{BR}(N\to X)\,
+% \varepsilon_X(m_N).
+% \end{equation}
+% Es decir, la eficiencia total es la media ponderada de las eficiencias de cada canal, donde el peso de cada canal viene dado por la probabilidad de que el HNL decaiga en dicho estado final. En el recasting considerado aquí, la señal observable está dominada por los canales con leptones cargados y/o hadrones en el estado final.\\
+
+% De manera más explícita, para las topologías consideradas se puede escribir
+% \begin{equation}
+% \varepsilon_{\rm eff}(m_N)
+% =
+% \mathrm{BR}_{\nu\ell\ell}(m_N)\,
+% \varepsilon_{\nu\ell\ell}(m_N)
+% +
+% \mathrm{BR}_{\nu qq}(m_N)\,
+% \varepsilon_{\nu qq}(m_N)
+% +
+% \mathrm{BR}_{\ell qq'}(m_N)\,
+% \varepsilon_{\ell qq'}(m_N),
+% \end{equation}
+% donde
+% \[
+% \mathrm{BR}_{\nu\ell\ell}(m_N)
+% \equiv
+% \mathrm{BR}(N\to \nu\ell^+\ell^-),
+% \]
+% \[
+% \mathrm{BR}_{\nu qq}(m_N)
+% \equiv
+% \mathrm{BR}(N\to \nu q\bar q),
+% \]
+% \[
+% \mathrm{BR}_{\ell qq'}(m_N)
+% \equiv
+% \mathrm{BR}(N\to \ell q\bar q')
+% \]
+% representan branching ratios inclusivos, sumados sobre los sabores y estados hadrónicos correspondientes.\\
+
+% Una parte importante de la metodología consiste en separar el proceso de validación del recasting propiamente dicho. Para comprobar que el procedimiento reproduce de forma razonable el análisis original de DELPHI, se construye primero una eficiencia efectiva utilizando los branching ratios efectivos empleados en dicho análisis. Es decir,
+% \begin{equation}
+% \varepsilon_{\rm eff}^{\rm DELPHI}(m_N)
+% =
+% \sum_X
+% \mathrm{BR}^{\rm DELPHI}_X\,
+% \varepsilon_X(m_N).
+% \end{equation}
+% En esta etapa, los pesos de cada canal se toman como constantes, siguiendo la hipótesis experimental original. Esta validación permite comprobar si la combinación de eficiencias digitalizadas, normalización de la muestra y tratamiento de la probabilidad de decaimiento reproduce las curvas publicadas.\\
+
+% % Una vez validado el procedimiento, se realiza el recasting sustituyendo los branching ratios efectivos constantes por los calculados en el modelo considerado. La eficiencia efectiva del modelo pasa entonces a ser
+% % \[
+% % \varepsilon_{\rm eff}^{\rm model}(m_N)
+% % =
+% % \sum_X
+% % \mathrm{BR}^{\rm model}_X(m_N)\,
+% % \varepsilon_X(m_N).
+% % \]
+% % Esta sustitución es uno de los elementos centrales del trabajo. Las eficiencias experimentales se mantienen fijas, ya que corresponden al análisis de DELPHI, pero los pesos con los que se combinan los distintos canales cambian al modificar los branching ratios. De esta forma se puede estudiar cómo varían los límites experimentales cuando se abandona la hipótesis de branching ratios constantes y se introduce la dependencia con la masa y con el patrón de mezcla del HNL.\\
+
+% Además, en general, la eficiencia efectiva no depende únicamente de la masa, sino también del escenario de mezcla considerado. Esta dependencia aparece de forma indirecta a través de los branching ratios. Por ejemplo, si el HNL mezcla predominantemente con el sabor \(\tau\), algunos canales con leptones \(\tau\) pueden estar cinemáticamente cerrados o suprimidos a masas bajas. Como consecuencia, cambia la fracción de eventos que termina en canales leptónicos o semileptónicos visibles y, por tanto, cambia la eficiencia efectiva. En cambio, si el HNL mezcla principalmente con \(e\) o \(\mu\), los canales con leptones cargados ligeros pueden estar abiertos en un rango de masas más amplio, modificando la composición visible de la señal.\\
+
+% % La construcción de \(\varepsilon_{\rm eff}\) permite conectar de forma directa el cálculo teórico de las desintegraciones del HNL con la información experimental disponible. El cálculo de branching ratios determina qué fracción de HNLs decae en cada topología, mientras que las eficiencias de DELPHI determinan qué fracción de esas topologías sería seleccionada. Por tanto, el producto
+% % \[
+% % \mathrm{BR}(N\to X)\,\varepsilon_X(m_N)
+% % \]
+% % representa la contribución efectiva del canal \(X\) al número final de eventos observables.
+
+% \section{Estimación del límite al 95\% C.L.}
+
+% Una vez obtenidas las eficiencias experimentales de DELPHI, el siguiente paso consiste en traducirlas en un límite sobre la tasa de producción y desintegración del HNL. En el análisis original, DELPHI no observa un exceso significativo compatible con la señal buscada. En una aproximación simple, si se supone fondo despreciable y cero eventos de señal observados, el número máximo de eventos de señal compatible con un límite al 95\% C.L. viene dado por la estadística de Poisson.\\
+
+% La probabilidad de observar cero eventos cuando se esperan \(s\) eventos de señal es
+% \begin{equation}
+% P(0;s)=e^{-s}.
+% \end{equation}
+% El límite superior al 95\% C.L. se obtiene imponiendo
+% \begin{equation}
+% e^{-s_{95}}=0.05,
+% \end{equation}
+% de donde
+% \begin{equation}
+% s_{95}=-\ln(0.05)\simeq 3.
+% \end{equation}
+% Por tanto, en el recasting se aproxima el límite experimental imponiendo
+% \[
+% N_{\rm sig}=s_{95}\simeq 3.
+% \]
+% Esta aproximación no reproduce el tratamiento estadístico completo de DELPHI, pero permite obtener una estimación sencilla del límite y estudiar cómo cambia al modificar las hipótesis sobre los branching ratios y la vida media del HNL.\\
+
+% % Para un canal de desintegración \(X\), el número esperado de eventos seleccionados puede escribirse como
+% % \begin{equation}
+% % N_{\rm sig}
+% % =
+% % N_Z\,
+% % \mathrm{BR}(Z\to N\nu)\,
+% % \mathrm{BR}(N\to X)\,
+% % \varepsilon_X(m_N),
+% % \end{equation}
+% % donde \(N_Z\) es el número efectivo de bosones \(Z\) considerados, \(\mathrm{BR}(Z\to N\nu)\) es el branching ratio de producción del HNL, \(\mathrm{BR}(N\to X)\) es el branching ratio del HNL al canal visible considerado y \(\varepsilon_X(m_N)\) es la eficiencia experimental de DELPHI para ese canal. Si se trabaja directamente con el producto de branching ratios, puede definirse
+% % \begin{equation}
+% % B_X(m_N)
+% % \equiv
+% % \mathrm{BR}(Z\to N\nu)\,
+% % \mathrm{BR}(N\to X).
+% % \end{equation}
+% % En ese caso,
+% % \begin{equation}
+% % N_{\rm sig}
+% % =
+% % N_Z\,
+% % B_X(m_N)\,
+% % \varepsilon_X(m_N).
+% % \end{equation}
+% % Imponiendo \(N_{\rm sig}=s_{95}\), se obtiene
+% % \begin{equation}
+% % B_X^{95}(m_N)
+% % =
+% % \frac{s_{95}}{N_Z\,\varepsilon_X(m_N)}.
+% % \end{equation}
+
+% % Esta expresión proporciona el límite aproximado al 95\% C.L. sobre el producto de branching ratios para el canal \(X\). Es la forma más directa de reproducir los límites model-independent de DELPHI, ya que no requiere especificar todavía un modelo concreto para los acoplamientos del HNL.\\
+
+% Cuando se combinan varios canales visibles, el número esperado de eventos se escribe como
+% \begin{equation}
+% N_{\rm sig}
+% =
+% N_Z\,
+% \mathrm{BR}(Z\to N\nu)
+% \sum_X
+% \mathrm{BR}(N\to X)\,
+% \varepsilon_X(m_N).
+% \end{equation}
+% En este caso, la cantidad que multiplica al branching ratio de producción es la eficiencia efectiva ponderada por los branching ratios de desintegración. Por tanto,
+% \begin{equation}
+% N_{\rm sig}
+% =
+% N_Z\,
+% \mathrm{BR}(Z\to N\nu)\,
+% \varepsilon_{\rm eff}(m_N).
+% \end{equation}
+% Imponiendo de nuevo \(N_{\rm sig}=s_{95}\), se obtiene
+% \begin{equation}
+% \mathrm{BR}^{95}(Z\to N\nu)
+% =
+% \frac{s_{95}}{N_Z\,\varepsilon_{\rm eff}(m_N)}.
+% \end{equation}
+
+% % Esta expresión es útil para comparar distintas hipótesis sobre los branching ratios del HNL. En primer lugar, se pueden utilizar los branching ratios efectivos asumidos por DELPHI para comprobar que el procedimiento reproduce aproximadamente sus curvas publicadas. Posteriormente, esos branching ratios pueden sustituirse por los calculados en el modelo considerado.De esta manera, las eficiencias experimentales se mantienen fijas, mientras que cambia el peso relativo de cada canal visible.\\
+
+% Para obtener un límite sobre la mezcla activo-estéril, se relaciona el branching ratio de producción con \(|U|^2\). En la aproximación empleada en este trabajo \colorbox{red}{REFERENCIA},
+% \begin{equation}\label{eq:BR_Ztonu_DELPHI}
+% \mathrm{BR}(Z\to N\nu)
+% =
+% \mathrm{BR}(Z\to \nu\bar{\nu})\,
+% |U|^2
+% \left(1-\frac{m_N^2}{m_Z^2}\right)^2\left(1+\frac{m_N^2}{2m_Z^2}\right)
+% \end{equation}
+% Sustituyendo esta expresión en la condición \(N_{\rm sig}=s_{95}\), se obtiene
+% \begin{equation}
+% s_{95}
+% =
+% N_Z\,
+% \mathrm{BR}(Z\to \nu\bar{\nu})\,
+% |U|^2
+% \left(1-\frac{m_N^2}{m_Z^2}\right)^2\left(1+\frac{m_N^2}{2m_Z^2}\right)
+% \varepsilon_{\rm eff}(m_N)
+% \end{equation}
+% Por tanto, el límite aproximado sobre la mezcla viene dado por
+% \begin{equation}\label{eq:|U|^2_from_DELPHI_and_stats}
+% |U|^2_{95}(m_N)
+% =
+% \frac{s_{95}}
+% {
+% N_Z\,
+% \mathrm{BR}(Z\to \nu\bar{\nu})\,
+% \left(1-\frac{m_N^2}{m_Z^2}\right)^2\left(1+\frac{m_N^2}{2m_Z^2}\right)
+% \varepsilon_{\rm eff}(m_N)
+% }.
+% \end{equation}
+
+
+% Esta forma muestra claramente cómo entra cada ingrediente del recasting: la normalización experimental \(N_Z\), la producción del HNL a través del bosón \(Z\), el branching ratio visible, la eficiencia de selección y el criterio estadístico aproximado \(s_{95}\simeq 3\).\\
+
+% En las regiones en las que la probabilidad de que el HNL decaiga dentro del detector no puede aproximarse por la unidad, se introduce además un factor de probabilidad de decaimiento,
+% \[
+% P_{\rm decay}(m_N,|U|^2).
+% \]
+% En ese caso,
+% \begin{equation}
+% N_{\rm sig}
+% =
+% N_Z\,
+% \mathrm{BR}(Z\to N\nu)\,
+% \mathrm{BR}(N\to X)\,
+% \varepsilon_X(m_N)\,
+% P_{\rm decay}(m_N,|U|^2).
+% \end{equation}
+% La condición de exclusión se mantiene pero la dependencia en \(|U|^2\) deja de ser necesariamente lineal, ya que \(P_{\rm decay}\) depende de la vida media del HNL y, por tanto, también de la mezcla. En ese caso, el límite se obtiene resolviendo numéricamente la ecuación anterior para cada valor de \(m_N\).
+
+
+
+% \section{Implementación numérica \colorbox{red}{SÍ O NO?}}
+
+% El procedimiento descrito en las secciones anteriores se implementa numéricamente con el objetivo de reproducir, en primer lugar, los límites publicados por DELPHI y, posteriormente, modificar las hipótesis sobre los branching ratios y la vida media del HNL. La implementación no pretende constituir una simulación completa del detector, sino una herramienta de recasting basada en las eficiencias experimentales publicadas y en una estimación simplificada del límite estadístico.
+
+% El cálculo se realiza en \texttt{Python}, empleando principalmente las librerías \texttt{numpy}, \texttt{pandas}, \texttt{scipy} y \texttt{matplotlib}. La estructura general del programa consiste en leer las eficiencias digitalizadas, construir interpoladores en función de la masa del HNL, calcular los branching ratios y las anchuras correspondientes para cada punto de masa, y finalmente obtener el límite imponiendo la condición
+% \[
+% N_{\rm sig}=s_{95}\simeq 3.
+% \]
+% De esta forma se obtiene, para cada valor de \(m_N\), un límite aproximado sobre el observable considerado, que puede ser un producto de branching ratios o directamente la mezcla \(|U|^2\). Las eficiencias experimentales se introducen como tablas numéricas obtenidas a partir de la digitalización de las curvas publicadas por DELPHI. Para cada canal se parte de un conjunto discreto de puntos
+% \[
+% \left\{m_N^{(i)},\varepsilon_X^{(i)}\right\},
+% \]
+% . En la práctica, estos puntos se almacenan en archivos \texttt{csv}, que contienen una columna para la masa del HNL y otra para la eficiencia. Antes de construir los interpoladores, se eliminan posibles puntos no físicos procedentes de la digitalización, por ejemplo valores negativos de la eficiencia.\\
+
+% A partir de los puntos digitalizados se define, para cada canal, una función interpolada $\varepsilon_X(m_N)$.
+% En la implementación se utiliza una interpolación por tramos, de modo que la eficiencia para una masa intermedia se obtiene interpolando entre los puntos extraídos de las figuras originales. La interpolación se restringe al intervalo de masas cubierto por las curvas digitalizadas.\\
+
+% La primera parte del cálculo consiste en reproducir las curvas originales de DELPHI. Para ello se emplean las mismas hipótesis efectivas utilizadas en el análisis experimental. En particular, se toman los branching ratios constantes asignados por DELPHI a las distintas topologías de desintegración del HNL. Con estos valores se construye una eficiencia efectiva, \colorbox{red}{YA DEFINIDO?}
+% \[
+% \varepsilon_{\rm eff}^{\rm DELPHI}(m_N)
+% =
+% \sum_X
+% \mathrm{BR}^{\rm DELPHI}_X
+% \varepsilon_X(m_N).
+% \]
+% Esta eficiencia efectiva se utiliza después para estimar el número esperado de eventos de señal y obtener el límite correspondiente. La comparación con las curvas publicadas permite validar que la digitalización de eficiencias, la normalización y la aproximación estadística empleada reproducen de forma razonable el análisis original.\\
+
+% Una vez realizada esta validación, se sustituyen los branching ratios efectivos de DELPHI por los calculados en el modelo considerado. En este caso, la eficiencia efectiva pasa a ser
+% \[
+% \varepsilon_{\rm eff}^{\rm model}(m_N)
+% =
+% \sum_X
+% \mathrm{BR}^{\rm model}_X(m_N)
+% \varepsilon_X(m_N).
+% \]
+% La diferencia esencial entre ambas expresiones es que, en el primer caso, los pesos de cada canal son constantes y vienen dados por la hipótesis experimental original, mientras que en el segundo caso los branching ratios dependen de la masa del HNL y del patrón de mezcla considerado. Las eficiencias \(\varepsilon_X(m_N)\), en cambio, se mantienen fijas, ya que proceden del análisis experimental de DELPHI.
+
+% Para cada valor de la masa del HNL, el programa calcula primero el factor de producción en la desintegración del bosón \(Z\) usando la aproximación utilizada descrita por la ecuación \ref{eq:BR_Ztonu_DELPHI}.\\
+
+% Posteriormente se utiliza la fórmula \ref{eq:|U|^2_from_DELPHI_and_stats} usando el número de eventos de bosones Z hadrónicos y se evalúa punto a punto en la malla de masas.\\
+% % En las curvas en las que se incluye explícitamente un branching ratio visible concreto, la eficiencia efectiva contiene el producto
+% % $\mathrm{BR}(N\to X)\varepsilon_X(m_N)$,
+% % mientras que en las curvas en las que se combinan varios canales se emplea la suma ponderada sobre topologías.
+
+% En los casos en los que se quiere distinguir entre regímenes short-lived y long-lived, el número esperado de eventos se modifica introduciendo la probabilidad de decaimiento dentro de la región experimental considerada. En esta situación, la mezcla \(|U|^2\) aparece tanto en la producción como en la vida media del HNL, y por tanto también en \(P_{\rm decay}\). Por esta razón, el límite sobre \(|U|^2\) ya no se obtiene mediante una expresión cerrada simple, sino resolviendo numéricamente la ecuación
+% \begin{equation}
+% N_{\rm sig}(m_N,|U|^2)=s_{95}.
+% \end{equation}
+% Para ello se emplean métodos de búsqueda de raíces, evaluando la función
+% \begin{equation}
+% f(|U|^2)
+% =
+% N_{\rm sig}(m_N,|U|^2)-s_{95}
+% \end{equation}
+% para cada valor de la masa. Este cálculo se repite sobre una malla de valores de \(m_N\).
+
+% La comparación no se interpreta como una reproducción exacta del análisis experimental completo, sino como una comprobación de que las aproximaciones empleadas capturan la normalización y la dependencia principal con la masa. Las diferencias residuales pueden deberse a la digitalización de las eficiencias, al uso de una estadística simplificada con \(s_{95}\simeq 3\), a la elección de \(N_Z\), al tratamiento aproximado de la geometría del detector y a la ausencia del likelihood completo de DELPHI.\\
+
+% Una vez validado el procedimiento, se aplica el recasting propiamente dicho. Para ello se mantienen fijas las eficiencias experimentales digitalizadas, pero se reemplazan los branching ratios efectivos de DELPHI por los calculados a partir de las anchuras parciales del HNL. Esto permite estudiar cómo se modifican los límites cuando se tiene en cuenta la dependencia de los branching ratios con la masa y con el patrón de mezcla. En particular, se pueden comparar escenarios de dominancia de sabor, mezclas repartidas entre varios sabores y benchmarks motivados por modelos con dos HNLs.\\
+
+% El resultado final de la implementación numérica es, por tanto, un conjunto de curvas de límite como función de la masa del HNL. Dependiendo de la cantidad representada, estas curvas pueden interpretarse como límites sobre productos de branching ratios, sobre \(\mathrm{BR}(Z\to N\nu)\) o sobre la mezcla activo-estéril \(|U|^2\). La misma estructura numérica permite separar claramente tres etapas del análisis: la reproducción de las curvas originales de DELPHI, la sustitución de los branching ratios por los calculados en el modelo, y la evaluación del impacto de la vida media mediante la probabilidad de decaimiento dentro del detector.
+
+% % \section{Hipótesis y limitaciones del recasting}
+
+% % El procedimiento descrito en este capítulo constituye una reinterpretación aproximada del análisis de DELPHI, basada en las eficiencias publicadas, en una estimación simplificada del límite estadístico y en el cálculo fenomenológico de los branching ratios y de la vida media del HNL. Por tanto, no debe entenderse como una repetición completa del análisis experimental original, sino como un recasting diseñado para estudiar de forma controlada cómo cambian los límites al modificar las hipótesis sobre los canales de desintegración, la anchura total y el patrón de mezcla del neutrino pesado.
+
+% % La primera hipótesis importante está relacionada con el tratamiento estadístico. En este trabajo se aproxima el límite al 95\% C.L. imponiendo
+% % \[
+% % N_{\rm sig}=s_{95}\simeq 3.
+% % \]
+
+% % Esta aproximación permite obtener de manera sencilla una cota sobre productos de branching ratios o sobre la mezcla \(|U|^2\). Sin embargo, no reproduce el tratamiento estadístico completo empleado por DELPHI. En particular, no se incluyen de forma explícita las incertidumbres sistemáticas ni se modelan posibles contribuciones de fondo residuales. Por ello, los límites obtenidos deben interpretarse como estimaciones aproximadas, útiles para estudiar tendencias y comparar hipótesis, pero no como una sustitución del resultado experimental oficial.\\
+
+% % Otra limitación procede del uso de eficiencias digitalizadas. Las eficiencias experimentales utilizadas en el recasting se extraen de las curvas publicadas por DELPHI y se convierten en funciones interpoladas de la masa del HNL. Este procedimiento introduce incertidumbres asociadas a la resolución de las figuras originales, a la precisión de la digitalización y al método de interpolación empleado. Además, no se dispone de la información completa de simulación detectorial ni de los detalles internos de reconstrucción y selección usados por la colaboración. Por tanto, las eficiencias empleadas deben entenderse como una aproximación al comportamiento del análisis original.\\
+
+% % En este trabajo se mantiene la separación entre la información experimental y la información teórica del modelo. Las eficiencias \(\varepsilon_X(m_N)\) se toman como inputs experimentales fijos procedentes de DELPHI, mientras que los branching ratios \(\mathrm{BR}(N\to X)\) se modifican según la hipótesis considerada. Esta separación permite estudiar el efecto de cambiar los branching ratios y la anchura total del HNL, pero supone implícitamente que las eficiencias de DELPHI son aplicables a los nuevos escenarios considerados. Esta hipótesis es razonable mientras las topologías experimentales sean similares a las del análisis original, pero puede dejar de ser precisa si la cinemática de los estados finales cambia de forma significativa.\\
+
+
+
+
+% % El tratamiento de la vida media y de la probabilidad de decaimiento dentro del detector también se realiza de forma efectiva. La longitud media de decaimiento se calcula a partir de la anchura total del HNL y del boost correspondiente a la producción en \(Z\to N\nu\). La probabilidad de decaimiento se aproxima mediante una ley exponencial dentro de una región caracterizada por una o varias distancias efectivas. Esta descripción captura la dependencia principal con la masa y la mezcla, pero no reproduce la geometría completa del detector DELPHI ni la variación detallada de la eficiencia con la posición del vértice de desintegración. Por este motivo, la comparación entre las regiones short-lived y long-lived debe interpretarse dentro de esta aproximación geométrica.\\
+
+% % Otra limitación aparece en el tratamiento de los canales hadrónicos. En parte del rango de masas considerado, los decaimientos semileptónicos del HNL se describen de forma inclusiva en términos de quarks,
+% % \[
+% % N\to \nu q\bar q,
+% % \qquad
+% % N\to \ell q\bar q'.
+% % \]
+% % Esta aproximación es natural a masas suficientemente altas, donde una descripción partónica inclusiva resulta adecuada. Sin embargo, a masas bajas los estados hadrónicos físicos están dominados por mesones y resonancias, por lo que la descripción inclusiva puede dejar de ser precisa. En consecuencia, los resultados obtenidos en la región de masas bajas deben interpretarse con mayor cautela.
+
+% % En relación con los branching ratios, el recasting compara dos tratamientos distintos. Por un lado, se emplean los branching ratios efectivos constantes utilizados por DELPHI para validar el procedimiento. Por otro lado, se sustituyen por branching ratios calculados a partir de las anchuras parciales del HNL. Esta sustitución permite estudiar la dependencia con la masa y con el patrón de mezcla, pero introduce dependencias teóricas que no estaban presentes en los límites model-independent originales.\\
+
+% % La dependencia con el sabor se introduce a través de los elementos de mezcla $
+% % |U_{eN}|^2, |U_{\mu N}|^2, |U_{\tau N}|^2 $.
+% % Aunque la producción inclusiva en el bosón \(Z\) depende principalmente de la mezcla total dada por \ref{eq:sumaU2}, las desintegraciones del HNL dependen del reparto entre sabores. Esto es especialmente relevante a masas bajas, donde los canales con leptones \(\tau\) pueden estar cerrados o suprimidos. Por tanto, los límites obtenidos para distintos benchmarks de sabor no deben interpretarse como límites universales, sino como cotas asociadas a hipótesis concretas sobre la composición de mezcla del HNL.\\
+
+
+
+% % Finalmente, es importante distinguir entre la validación del procedimiento y el recasting propiamente dicho. Las reproducciones de las curvas de DELPHI se utilizan para comprobar que la combinación de eficiencias digitalizadas, normalización y estimación estadística reproduce razonablemente el comportamiento del análisis original. Una vez realizada esta validación, el recasting modifica las hipótesis sobre los branching ratios y la anchura total del HNL para estudiar distintos escenarios de mezcla. Por tanto, las diferencias entre las curvas recasteadas y las curvas originales no deben interpretarse únicamente como discrepancias numéricas, sino como el resultado de cambiar las hipótesis físicas que conectan el observable experimental con la mezcla activo-estéril.

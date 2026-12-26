@@ -1,0 +1,72 @@
+Una parte considerable de los problemas en ingeniería o física se formulan mediante ecuaciones en derivadas parciales (EDP): la condución del calor, la deformación de un sólido elástico, el movimiento de un fluido, la propagación de campos electromagnético, entre otros \colorbox{red}{COMPROBAR}. Salvo en situaciones muy concretas, estas ecuaciones carecen de ecuaciones analíticas, por lo que su solución requiere de métodos numéricos. \colorbox{green}{REescribir ?}\\
+
+EL método de elementos finitos (MEF) es una técnica numérica para aproximar soluciones de estas ecuaciones que se basa en la división de un dominio contínuo en partes más pequeñas, que es lo que se llaman elementos, unicas por nodos para resolver unsistema algebráico. \colorbox{orange}{Algo más ? }\\
+
+COn independencia del modelo concreto, la implementación del método de elementos finitos presenta las mismas etapas: la generación de la malla, la definición del espacio de elementos finitos y la numeración de los grados de libertad, el esamblado del sistema lineal, su resolución y, finalmente, el postprocesado de los resultados \colorbox{red}{COmprobar y saber de donde se ha sacado esto.}\\
+
+Para problemas modelo, estas etapas podrían ser programadas en un número reducido de líneas \colorbox{orange}{si?}. SIn embargo, para problemas tridimensionales la complejidad puede crecer rápidamente, así como si se tienen elementos de alto órden, refinamiento adaptativo de la malla o cálculo en paralelo. \colorbox{red}{deal.ii en especifico para que es ?}. Esta es la razón por la que se justifica la existencia de un amplio conjunto de paquetes \colorbox{green}{paquetes es la palabra ?} de software que implementan de forma más general las etapas del MEF y que el usuario puede reutilizar para su propio problema \colorbox{pink}{EStaría bien saber si los paquetes hacen esto de verdad y no otra cosa o algo }.\\
+
+ESte trabajo se centra en uno de estos paquetes, la librería deal.II, desde la prespectiva de la programación orientada a objetos. \colorbox{green}{reescribir}\\
+\section{Introducción a los Entornos de Elementos Finitos} En este trabajo con
+entorno de elementos finitos se refiere a cualquier paquete de software que
+implemente el método y que un usuario pueda emplear para resolver su propio
+problmea. EL esquema orientativo que se propone en la asignatura TAller de
+Ingeniería de Software para clasificar los entornos es el siguiente:
+\begin{itemize} \item Librerias puras. EN estas el usuario escribe un programa
+que llama a las clases y funciones de la librería. \item ENtornos con lenguaje
+propio. \item Entornos especializados. Estos están pensados para un tipo de
+problema en concreto. \item Entornos híbridos, que caen en más de una de las
+clasificaciones anteriores. \end{itemize} \colorbox{red}{POner el nombre de
+ejemplos de varios}.\\
+
+\colorbox{green}{AÑADIR MÁS, TIPO RESTO DE ELEMENTOS Y TAL}\\
+
+COn esto en consideración, el resto de trabajo se centra en deal.II.
+\colorbox{orange}{reescribir esto: La elección no es casual: es una librería
+pura, escrita en C++, con un diseño orientado a objetos muy explícito, y es
+además uno de los paquetes libres más completos y mejor documentados que existen.
+Eso la convierte en un buen lugar para hacer lo que propone la asignatura:}.
+COn el objetivo de mirar por dentro un entorno de elementos finitos con el
+contexto de la programación orientada a objetos y valorar lo que ofrece en
+comparación de la curva de aprendizaje. \colorbox{green}{ALgo más}.
+\section{Programación orientada a objetos en C++}
+
+C++ es un lenguaje de programación compilado y multiparadigma que combina velocidad cercana al hardware con abstracciones de alto nivel. Admite la programación procedural \colorbox{green}{que es esto ?} que se hereda de C, la programación orientada a objetos y la programación genérica mediante plantillas
+\colorbox{green}{que es esto ?}. \colorbox{orange}{HAce falta reescribir absolutamente todo eh ? Ademas comprueba que esté bien. todo el párrafo} deal.II emplea los dos últimos paradigmas , de modo que su comprensión requiere conocer como se expresan en C++ los conceptos de programación orientada a objetos que se han estudiado en la primera parte de la asignatura.\\
+
+Primero vamos  empezar con la organización del código en C++. Un programa en este lenguaje suele repartirse entre archivos de cabecera y archivos de implementacion \colorbox{green}{COmproba y reescribir}. EN los primeros se tienen las 'declaraciones' y en los segundos las definiciones \colorbox{green}{reescribir}. \colorbox{red}{DECIR COMO SE ORGANIZA DEAL II (también decir lo de include y tal)}. \\
+
+
+\colorbox{pink}{Unir con lo anterior}Una clase es un tipo de dato \colorbox{red}{REESCRIBIR ESTO}que agrupa un conjunto de atributos y métodos. UN objeto es una instancia concreta de una clase.  UNa clase se declara con la palabra reservada \texttt{class} , seguida por su nombre, y un bloque entre llaves terminado en punto y coma. TAmbién se puede definir con la palabre \texttt{struct}, con la salvedad de que en una \texttt{class} los miembros son privados salvo que se indice lo contrario; mientras que en \texttt{struct} es al revés. UN objeto se crea declarando una variable del tipo clase, y se accede a sus miembros públicos con el operador punto. Un ejemplo de un programa con clase e instancia a la clase y demás\colorbox{green}{COmprobar todo esto y reescribir} está en el ejemplo \colorbox{blue}{AÑADIR EJEMPLO}. Los atributos son las variables declaradas dentro de la clase y los métodos son las funciones, también declaradas dentro de la clase. EL acceso a cada miembro lo determinan tres especificadores: \texttt{public}:accesible desde cualquier parte del programa; \texttt{private}: accesible solo desde los métodos de la propia clase; y \texttt{protected}, accesible desde su propia clase y desde sus clases derivadas. ES de común práctica el declarar los atributos como privados y depués tener métodos públicos para consutarlos, o, en su caso, modificarlos. \colorbox{orange}{Organizar y reescribir todo este texto}. En deal.II las clases exponen una interfaz pública y mantienen sus datos internos privados \colorbox{red}{COmprobar esto y dar un ejemplo}.\\
+
+\colorbox{red}{DEFINIR EL NOMBRE DE COMO SE LLAMAN LAS COSAS EN deal.II y tal :)}\\
+\subsection{EStructura de deal II -- CAmbiar nombre }
+%========================================================
+%COMPROBAR ESTO
+%================================================
+% \subsubsection{NO se si quitar esto }
+% Un programa en C++ suele repartirse entre archivos de cabecera (extensión .h),
+% que contienen las declaraciones, y archivos de implementación (extensión .cc o .
+% cpp), que contienen las definiciones. Cada archivo de implementación se compila
+% por separado, y el enlazador une después los resultados en un ejecutable. La
+% directiva \#include incorpora una cabecera al archivo que la necesita, y las
+% guardas \#ifndef/\#define/\#endif impiden que se incluya dos veces [4].\\
+
+% El
+% operador de resolución de ámbito :: indica a qué clase pertenece cada método
+% definido fuera de ella.
+
+% En deal.II: las cabeceras se encuentran en include/deal.II/ y las
+% implementaciones en source/. Como gran parte de la librería son plantillas, las
+% implementaciones se generan para dimensiones concretas (1, 2 y 3) mediante
+% instanciación explícita, recogida en archivos con extensión .inst.in.\\
+% \subsubsection{HASTA AQUI}\\
+%================================================================
+
+
+\colorbox{red}{QUE VERSION DE C++ REQUIERE DEAL.II}\\
+\colorbox{green}{HABLAR DE UML y si seria mejor para la documentacion}
+
+\subsubsection{REESCRIBIR TODO ESTO: }
+AÑADIR TODA TEORÍA INTRODUCIION 
+

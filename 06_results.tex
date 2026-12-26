@@ -1,0 +1,491 @@
+\section{Validación del procedimiento de recasting de DELPHI}
+
+Antes de aplicar el procedimiento a nuevos escenarios de mezcla o a benchmarks motivados por modelos con varios neutrinos pesados, es necesario comprobar que el recasting reproduce de forma razonable los resultados publicados por la colaboración DELPHI.\\
+
+En capítulos anteriores se describió cómo se reconstruyeron las eficiencias a partir de las figuras publicadas por DELPHI, así como el tratamiento de los branching ratios y de la anchura total del neutrino pesado. En esta sección se presentan los resultados obtenidos al aplicar dicha implementación a las mismas hipótesis consideradas en el análisis original. El objetivo no es todavía estudiar nuevas configuraciones de sabor, sino comprobar que la normalización global, la dependencia con la masa y el tratamiento del tiempo de vida reproducen correctamente el comportamiento de las curvas publicadas.
+
+\subsection{Validación del límite short-lived}
+
+La primera comprobación consiste en reproducir la curva de exclusión correspondiente a la Fig.~7 del análisis de DELPHI. Para ello se han utilizado las eficiencias digitalizadas y las hipótesis de branching ratios empleadas en la reinterpretación descrita previamente. El resultado se muestra en la Fig.~\ref{fig:validacion_delphi_fig7}.\\
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fig7_con_interp.png}
+    \caption{Reproducción de la Fig.~7 del análisis de DELPHI mediante el procedimiento de recasting desarrollado en este trabajo. Se muestra la comparación entre la curva reconstruida y el resultado publicado por DELPHI.}
+    \label{fig:validacion_delphi_fig7}
+\end{figure}
+
+Esta figura muestra la comparación entre el límite short-lived obtenido con el recastng desarrollado en este trabajo y la curva original de DELPHI digitalizada. Se observa un buen acuerdo en prácticamente todo el rango de masas. En particular, el recasting reproduce correctamente las tres regiones características del límite experimental: la pérdida de sensibilidad a bajas masas, la meseta de masas intermedias y el rápido aumento del límite al aproximarse al umbral de producción del bosón \(Z\).\\
+
+La mejora en la región de bajas masas se obtiene al incluir explícitamente la probabilidad de que el neutrino pesado decaiga dentro de un volumen efectivo del detector. Este efecto es relevante porque, para masas pequeñas, el neutrino pesado tiene una longitud de decaimiento mayor y una fracción considerable de los eventos producidos puede no dar lugar a una señal visible en la región short-lived. 
+
+En la región de masas intermedias, el acuerdo en la normalización del límite, alrededor de \(BR(Z^0\to N\bar{\nu})\sim 10^{-6}\), indica que la reconstruccuión reproduce adecuadamente la sensibilidad global del análisis. Finalmente, a masas altas, el recasting también reproduce la subida pronunciada del límite, asociada principalmente a la supresión cinemática de la producción \(Z\to \nu N\) cuando \(m_N\) se aproxima a \(m_Z\).\\
+
+Las pequeñas discrepancias pueden darse por la digitalización de la curva original y de las eficiencias  o a la interpolación entre puntos de masa. Aún así, esta comparación valida el procedimiento de recasting para el caso short-lived y muestra que se puede reproducir el comportamiento del análisis de DELPHI.\\
+
+\subsection{Validación del límite long-lived como función de la masa}
+
+Para completar la validación del régimen long-lived, se ha reproducido tambien la curva correspondiente a la Fig.~8a de DELPHI. En este caso se representa el límite al 95\% CL sobre el branching ratio \(BR(Z^0\to N\bar{\nu})\) como función de la masa del neutrino pesado, manteniendo fija la longitud media de decaimiento en $L = 100~\mathrm{cm}$.\\
+
+% Esta representación es complementaria a la de la Fig.~8b, ya que permite estudiar cómo varía la sensibilidad experimental con la masa del HNL cuando su escala característica de decaimiento se encuentra fijada dentro del régimen de vértices desplazados.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fig8a.png}
+    \caption{Reproducción de la Fig.~8a de DELPHI. Se muestra el límite al 95\% CL sobre \(BR(Z^0\to N\bar{\nu})\) como función de la masa \(m_N\), fijando la longitud media de decaimiento en \(L=100~\mathrm{cm}\). Las curvas discontinuas corresponden a los distintos canales de desintegración individuales, mientras que la curva azul combina todos los modos de decaimiento con los branching ratios asumidos por DELPHi.}
+    \label{fig:validacion_delphi_fig8a}
+\end{figure}
+
+La Fig.~\ref{fig:validacion_delphi_fig8a} reproduce correctamente la dependencia del límite con la masa del neutrino pesado. En particular, se observa una mejora inicial de la sensibilidad al aumentar la masa desde la región de muy bajas masas, seguida de un mínimo aproximadamente en la región de aproximadamente 3 GeV, y finalmente un deterioro suave del límite para masas mayores. Este comportamiento está de acuerdo con la tendencia publicada por DELPHI.\\
+
+La estructura de la curva puede entenderse como el resultado de la dependencia de las eficiencias de selección con la masa del HNL. A masas muy bajas, la topología visible del decaimiento es menos favorable desde el punto de vista experimental, lo que reduce la eficiencia y da lugar a límites menos restrictivos. Al aumentar la masa, los productos de decaimiento tienden a ser más energéticos y mejor reconstruidos, mejorando la sensibilidad del análisis. Sin embargo, para masas más altas el límite vuelve a empeorar suavemente, reflejando la evolución de las eficiencias experimentales en ese rango de masas.\\
+
+Las diferencias entre las curvas individuales asociadas a los distintos canales de desintegración indican que la respuesta del detector no es idéntica para todos los canales. Los canales leptónicos, hadrónicos y semileptonicos presentan eficiencias de reconstrucción ligeramente distintas, lo que implica que se vean pequeñas diferencias en los límites obtenidos cuando cada modo se considera por separado. La curva total se obtiene combinando estos canales con los branching ratios asumidos por DELPHI y proporciona, por tanto, la descripción más cercana al análisis completo.\\
+
+En conjunto, el acuerdo obtenido en esta figura confirma que el recasting reproduce de forma satisfactoria la dependencia con la masa en el régimen long-lived para una longitud de decaimiento fija. 
+
+\subsection{Validación del límite long-lived como función de la longitud de decaimiento}
+
+Además del régimen de vida corta, DELPHI estudió la sensibilidad a neutrinos pesados con longitudes de decaimiento macroscópicas. En este caso, la variable relevante no es únicamente la masa del neutrino pesado, sino también su longitud media de decaimiento \(L\). Para validar esta parte del análisis se ha reproducido la curva correspondiente a la Fig.~8b de DELPHI, donde se muestra el límite al 95\% CL sobre el branching ratio \(BR(Z^0\to N\bar{\nu})\) en función de \(L\), fijando la masa del neutrino pesado a $m_N=3\text{ GeV}$.\\
+
+Esta figura permite comprobar si el recasting reproduce correctamente la dependencia geométrica del análisis, es decir, la probabilidad de que el neutrino pesado decaiga dentro de la región sensible del detector. A diferencia del caso short-lived, aquí la longitud de decaimiento se trata como un parámetro externo, lo que permite estudiar directamente cómo cambia la sensibilidad experimental al desplazar el punto medio de desintegración del HNL.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fig_8b.png}
+    \caption{Reproducción de la Fig.~8b de DELPHI. Se muestra el límite al 95\% CL sobre \(BR(Z^0\to N\bar{\nu})\) como función de la longitud media de decaimiento \(L\), para una masa fija \(m_N=3~\mathrm{GeV}\). Las curvas discontinuas corresponden a los distintos canales de desintegración considerados individualmente, mientras que la curva negra combina todos los modos de decaimiento con los branching ratios asumidos por DELPHI.}
+    \label{fig:validacion_delphi_fig8b}
+\end{figure}
+
+La Fig.~\ref{fig:validacion_delphi_fig8b} reproduce correctamente la forma característica del límite. Inicialmente hay una mejora inicial de la sensibilidad al aumentar \(L\), seguida de un deterioro para longitudes de decaimiento grandes. Este comportamiento se puede interpretar como que, para valores muy pequeños de \(L\), el neutrino pesado decae demasiado cerca del punto de interacción por lo que una parte de los eventos no satisface los criterios de selección asociados a vértices desplazados o a depósitos de energía alejados del vértice primario. Al aumentar \(L\), la probabilidad de que el HNLL decaiga en la región óptima del detector aumenta, y el límite sobre \(BR(Z^0\to N\bar{\nu})\) se vuelve más restrictivo.\\
+
+El mínimo de las curvas aparece para longitudes de decaimiento del 60 cm. Esta región corresponde al intervalo donde el decaimiento ocurre suficientemente lejos del punto de interacción como para distinguirse de procesos producidos muy cerca del vértice de interacción, pero todavía dentro del volumen donde el detector mantiene una buena eficiencia de reconstrucción. Para valores mayores de \(L\), una fracción grande de los neutrinos pesados atraviesa una parte significativa del detector antes de desintegrarse, o incluso puede llegar a decaer fuera de la región de los detectores. Por tanto, la eficiencia efectiva disminuye y el límite se debilita.\\
+
+También se observa que los distintos canales de desintegración presentan sensibilidades ligeramente diferentes. Estas diferencias reflejan las distintas topologías asociadas a cada modo. Los canales leptónicos, semileptónicos y hadrónicos no tienen la misma eficiencia de reconstrucción, ya que producen configuraciones diferentes de trazas cargadas, jets y depósitos de energía. La curva negra combina estas contribuciones ponderadas por los branching ratios dados por DELPHI.\\
+
+El acuerdo obtenido en esta figura junto con la anterior acpta el tratamiento de la dependencia con la longitud de decaimiento en el régimen long-lived. Además, confirma que las eficiencias digitalizadas describen bien la respuesta del análisis de DELPHI frente a grandes desplazamientos del vértice de desintegración. El buen acuerdo con la Fig. 8b de DELPHI muestra que la implementación reproduce de buena manera la dependencia geométrica del análisis long-lived. Junto con las validaciones anteriores, esto permite usar el recasting para estudiar escenarios de sabor distintos.\\
+
+% ---------------------------------------------------------- FIG.9
+
+% Finalmente, se ha reconstruido también la Fig.~9 de DELPHI, mostrada en la Fig.~\ref{fig:validacion_delphi_fig9}. Esta comparación proporciona una validación adicional del procedimiento, ya que permite comprobar la estabilidad del recasting en una región distinta del espacio de parámetros o bajo una hipótesis experimental complementaria.\\
+
+% \begin{figure}[h!]
+%     \centering
+%     % \includegraphics[width=0.75\textwidth]{figuras/resultados/delphi_fig9_recast.pdf}
+%     \caption{Reproducción de la Fig.~9 del análisis de DELPHI mediante el procedimiento numérico desarrollado en este trabajo. Esta comparación proporciona una comprobación adicional de la consistencia del recasting.}
+%     \label{fig:validacion_delphi_fig9}
+% \end{figure}
+
+
+
+% En conjunto, las Figs.~\ref{fig:validacion_delphi_fig7}, \ref{fig:validacion_delphi_fig8} y \ref{fig:validacion_delphi_fig9} permiten evaluar el grado de acuerdo entre el recasting desarrollado en este trabajo y el análisis original. Las posibles diferencias entre ambas reconstrucciones pueden deberse a varios factores: la digitalización de las eficiencias, la ausencia de una simulación detector completa, el tratamiento aproximado de algunas regiones geométricas, la interpolación entre puntos de masa y la falta de acceso a los detalles completos de la selección experimental.
+
+% Por tanto, esta sección debe interpretarse como una validación del procedimiento a nivel fenomenológico. El objetivo es comprobar que el modelo reproduce correctamente las tendencias principales de DELPHI y que puede utilizarse de forma consistente para estudiar cómo cambian las exclusiones cuando se modifican las hipótesis de mezcla de sabor. Una vez establecida esta validación, en las siguientes secciones se empleará el mismo marco numérico para analizar distintos benchmarks de sabor y estudiar la dependencia de las restricciones con el tiempo de vida, los branching ratios y la composición leptónica del neutrino pesado.
+
+\subsection{Conversión del límite experimental en una restricción sobre la longitud de decaimiento}
+
+Una vez reproducidos los límites experimentales en el régimen long-lived, resulta natural estudiar cómo estos pueden traducirse en una restricción directa sobre la longitud media de decaimiento del neutrino pesado. Este es precisamente el objetivo de la Fig.~9a de DELPHI, en la que se compara el límite experimental sobre el branching ratio \(BR(Z^0\to N\bar{\nu})\) con la predicción teórica correspondiente para una masa fija del neutrino pesado.\\
+
+Para \(m_N=3~\mathrm{GeV}\), tanto la tasa de producción del neutrino pesado en desintegraciones del bosónn \(Z\) como su anchura total dependen de la misma mezcla activa-estéril. En particular,$BR(Z^0\to N\bar{\nu}) \propto |U|^2$ y $\Gamma_N \propto |U|^2$, de modo que la longitud media de decaimiento satisface aproximadamente
+
+\begin{equation}
+L \propto \frac{1}{\Gamma_N} \propto \frac{1}{|U|^2}
+\end{equation}
+
+Combinando ambas relaciones, se obtiene una dependencia inversa entre la producción del HNL y su longitud de decaimiento,
+
+\begin{equation}
+BR(Z^0\to N\bar{\nu}) \propto \frac{1}{L},
+\end{equation}
+
+que en escala logarítmica se manifiesta como una recta decreciente. La comparación entre esta predicción teórica y el límite experimental permite determinar qué valores de \(L\) quedan excluidos por los datos.\\
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fig9.png}
+    \caption{Reproducción de la Fig.~9a de DELPHI para \(m_N=3~\mathrm{GeV}\). La curva continua representa el límite experimental al 95\% CL sobre \(BR(Z^0\to N\bar{\nu})\) como función de la longitud media de decaimiento \(L\), mientras que la curva discontinua muestra la predicción teórica correspondiente. El punto rojo indica la intersección entre ambas curvas, a partir de la cual se obtiene el valor mínimo excluido \(L_{\min}\).}
+    \label{fig:validacion_delphi_fig9a}
+\end{figure}
+
+La Fig.~\ref{fig:validacion_delphi_fig9a} muestra que el límite experimental presenta un comportamiento no uniforme en función de \(L\). Para longitudes de decaimiento muy pequeñas, la sensibilidad es peor porque el neutrino pesado tiende a desintegrarse demasiado cerca del punto de interacción, reduciendo la eficiencia de las búsquedas de vértices desplazados. A medida que \(L\) aumenta, la eficiencia mejora y el límite se hace más restrictivo, alcanzando una región de máxima sensibilidad para valores intermedios de la longitud de decaimiento. Para longitudes mayores, la sensibilidad vuelve a empeorar, ya que una fracción mayor de neutrinos pesados decae fuera de la región instrumental que detecta mejor.\\
+
+La curva teórica, en cambio, decrece aproximadamente como \(1/L\). Esto refleja que una longitud de decaimiento mayor corresponde a una mezcla activa-estéril más pequeña, y por tanto a una producción menor de desintegraciones del bosón \(Z\). El cruce entre las dos curvas determina el valor de \(L\) a partir del cual la predicción teórica deja de superar el límite experimental. En la reconstrucción realizada en este trabajo se obtiene $L_{\min}\simeq 161.9~\mathrm{cm}
+$,
+en excelente acuerdo con el valor publicado por DELPHI, $L^{\text{DELPHI}}_{\min}=161.1~\mathrm{cm}.$\\
+
+Este resultado es importante porque, mientras que la Fig. \ref{fig:validacion_delphi_fig8b} da el límite experimental para cada valor supuesto de \(L\), la Fig.\ref{fig:validacion_delphi_fig9a} añade la relación teórica entre \(L\) y el branching ratio de producción. La curva experimental indica el máximo \(BR(Z^0\to N\bar{\nu})\) permitido por los datos, mientras que la curva teórica indica el valor predicho por el modelo para cada longitud de decaimiento. Cuando la predicción teórica queda por encima del límite experimental, el modelo produciría demasiados eventos y queda excluido. Por tanto, el cruce entre ambas curvas marca el borde de la región excluida. Por tatno, el buen acuerdo obtenido en esta figura confirma que el recasting reproduce correctamente el mecanismo físico empleado por DELPHI para traducir sus límites experimentales en exclusiones sobre el espacio de parámetros del modelo.
+
+\section{Tiempos de vida y límites sobre la mezcla para distintos benchmarks de sabor}
+\begin{comment}
+La reinterpretación de los límites de DELPHI no depende únicamente de la mezcla total del HNL con los neutrinos activos, sino también de cómo dicha mezcla se reparte entre los sabores leptónicos. La producción inclusiva de un HNL en desintegraciones del bosón \(Z\) está controlada, como ya se ha explicado anteriormente, por la ecuación \ref{eq:sumaU2}. Sin embargo, las desintegraciones del HNL dependen de los acoplamientos individuales \(U_{\alpha I}\). Por tanto, dos escenarios con el mismo valor de \(|U_I|^2\), pero con distinta composición de sabor, pueden tener anchuras parciales, branching ratios y longitudes de decaimiento diferentes.\colorbox{red}{YA DICHO???}\\
+
+Para caracterizar esta dependencia se introducen las fracciones de sabor
+
+\begin{equation}
+f_{\alpha I}
+=
+\frac{|U_{\alpha I}|^2}
+{|U_{eI}|^2+|U_{\mu I}|^2+|U_{\tau I}|^2},
+\qquad
+\alpha=e,\mu,\tau .
+\end{equation}
+
+Estas fracciones satisfacen
+
+\begin{equation}
+f_{eI}+f_{\mu I}+f_{\tau I}=1,
+\end{equation}
+
+por lo que cada hipótesis de mezcla puede representarse como un punto en un diagrama triangular de sabor. Los vértices del triángulo corresponden a dominancia pura de un sabor, mientras que los puntos interiores representan mezclas repartidas entre varios sabores.\\
+
+En este trabajo se consideran, en primer lugar, benchmarks fenomenológicos simples. Estos permiten estudiar de forma controlada el efecto de cada sabor sobre el recasting. Los casos de dominancia pura vienen dados por
+
+\[
+(e{\rm -only}) = (1:0:0),
+\]
+
+\[
+(\mu{\rm -only}) = (0:1:0),
+\]
+
+\[
+(\tau{\rm -only}) = (0:0:1).
+\]
+
+Además, se consideran dos benchmarks con mezcla repartida entre sabores, motivados por los escenarios empleados habitualmente en la comparación con límites experimentales \colorbox{red}{REFERENCIA},
+
+\[
+3a = (0:1:1),
+\qquad
+3b = (1:1:1).
+\]
+
+En términos de fracciones normalizadas, estos dos últimos corresponden a
+
+\[
+3a =
+\left(0,\frac{1}{2},\frac{1}{2}\right),
+\qquad
+3b =
+\left(\frac{1}{3},\frac{1}{3},\frac{1}{3}\right).
+\]
+
+Estos benchmarks no modifican la tasa de producción para un valor fijo de \(|U|^2\), pero sí modifican las desintegraciones del HNL. Para cada benchmark se recalculan las anchuras parciales, la anchura total, los branching ratios inclusivos y la longitud de decaimiento.\\
+\end{comment}
+
+\subsection{Dependencia del tiempo de vida con la hipótesis de sabor}
+
+Antes de obtener límites sobre la mezcla \(|U|^2\), es útil estudiar cómo cambia el tiempo de vida del neutrino pesado con la masa y con la composición de sabor. Dado que, a primer orden, las anchuras parciales del HNL son proporcionales a la mezcla activa-estéril $\Gamma_N \propto |U|^2$, la longitud de decaimiento propia escala como
+
+\begin{equation}
+c\tau \propto \frac{1}{|U|^2}.
+\end{equation}
+
+Por esta razón, en la Fig.~\ref{fig:ctau_reducido_benchmarks} se representa la cantidad reducida \(c\tau |U|^2\), que permite comparar directamente los distintos benchmarks de sabor sin fijar un valor concreto de la mezcla total. El tiempo de vida físico para un valor dado de \(|U|^2\) se obtiene simplemente dividiendo la cantidad mostrada por dicha mezcla.\\
+
+Antes de discutir los resultados, es necesario especificar cómo se tratan los canales hadrónicos en el cálculo de la anchura total. A bajas masas, la descripción partónica de los decaimientos hadrónicos \(N\to \nu q\bar q\) y \(N\to \ell q\bar q'\) deja de serválida. Para tener en cuenta esta limitación se introduce un cambio efectivo, denominado en adelante ``switch hadrónico'', a partir del cual se emplea la descripción inclusiva en términos de quarks. Por debajo de dicha escala, los decaimientos hadrónicos se describen mediante canales exclusivos con mesones, mientras que por encima se emplea la descripción inclusiva partónica en términos de quarks.\\
+
+\begin{figure}[h!]
+    \centering
+     \includegraphics[width=0.75\textwidth]{images/ctau_benchmarks.png}
+    \caption{Longitud de decaimiento propia reducida \(c\tau |U|^2\) como función de la masa del neutrino pesado para distintos benchmarks de sabor. Se muestran los escenarios \(3a\), \(3b\), dominancia electrónica, dominancia muónica y dominancia tauónica. Las líneas verticales indican escalas cinemáticas relevantes, como el umbral asociado al leptón $\tau$ y la región donde se modifica el tratamiento de los canales hadrónicos.}
+    \label{fig:ctau_reducido_benchmarks}
+\end{figure}
+
+La Fig.~\ref{fig:ctau_reducido_benchmarks} muestra una fuerte disminución de \(c\tau |U|^2\) al aumentar la masa del HNL. Este comportamiento es el esperado para decaimientos débiles de tres cuerpos, cuyas anchuras escalan aproximadamente como
+
+\begin{equation}
+\Gamma_N \sim G_F^2 m_N^5 |U|^2,
+\end{equation}
+
+de forma que
+
+\begin{equation}
+c\tau |U|^2 \sim m_N^{-5}.
+\end{equation}
+
+Por ello, incluso variaciones moderadas en la masa producen cambios de varios órdenes de magnitud en la longitud de decaimiento. Esta dependencia es muy importante para la reinterpretación de DELPHI, ya que determina si el HNL se comporta como una partícula de vida corta, con decaimientos cercanos al punto de interacción, o como una partícula de vida larga, con vértices desplazados o decaimientos fuera del volumen sensible del detector.\\
+
+Tambéin se observa que las diferencias entre benchmarks son más apreciables a masas bajas. En esta región, los efectos de umbral y la apertura o cierre de determinados canales de decaimiento modifican la anchura total de forma dependiente del sabor. En particular, el escenario dominado por mezcla con taus muestra una longitud de decaimiento mayor que los dominados por mezcla electrónica o muónica, debido a que ciertos canales cargados con leptones $\tau$ en el estado final no están permitidos por debajo de ciertas masas. Como consecuencia, para un mismo valor de \(|U|^2\), un HNL con mezcla dominante a \(\tau\) puede viajar más tiempo que uno que se acople sobretodo a electrones o muones.\\
+
+A masas mayores, las curvas correspondientes a los distintos benchmarks tienden a acercarse. Esto muestra que cuando la masa del HNL supera ciertos umbrales y los efectos de las masas de los leptones finales se vuelven menos importantes, el lifetime depende de forma común de la mezcla total. En ese régimen, la composición de sabor afecta menos al tiempo de vida, y las diferencias entre benchmarks prácticamente desaparecen.\\
+
+Los benchmarks \(3a\) y \(3b\), al estar construidos como combinaciones de sabores, se sitúan entre los casos de dominancia pura. Su comportamiento muestra cómo escenarios más realistas, en los que el HNL no se acopla exclusivamente a un único sabor, se sitúan entre los benchmarks de sabor único dados por \(e\)-only, \(\mu\)-only y \(\tau\)-only. 
+
+\subsection{Exclusiones en el plano \texorpdfstring{$(m_N,|U|^2)$}{(mN,U2)} para distintos benchmarks de sabor}
+ 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/exclusion_U2_shortandlong_limitespaper.png}
+    \caption{Comparación entre las exclusiones obtenidas a partir de las regiones short-lived y long-lived del análisis de DELPHI para distintos benchmarks de sabor. Las curvas continuas corresponden al recast short-lived, mientras que las curvas discontinuas corresponden al recast long-lived. La región por encima de cada curva queda excluida.}
+    \label{fig:exclusion_short_long_benchmarks}
+\end{figure}
+
+La dependencia del tiempo de vida con la masa y con la composición de sabor se traduce directamente en diferencias en las curvas de exclusión. La Fig.~\ref{fig:exclusion_short_long_benchmarks} muestra que los dos regímenes experimentales dominan en regiones diferentes para distintas masas. A masas bajas, el HNL tiende a ser más duradero, ya que la anchura total está fuertemente suprimida por la masa. En esta región, las búsquedas long-lived dan una mejor sensibilidad, porque el neutrino pesado puede recorrer distancias macroscópicas antes de desintegrarse. Por el contrario, las búsquedas short-lived requieren mezclas más grandes para que el decaimiento ocurra cerca del punto de interacción, por lo que sus límites no son tan fuertes en esta zona.\\
+
+A masas intermedias, las curvas long-lived alcanzan su región de mayor sensibilidad. Esta es la zona en la que la longitud de decaimiento resulta adecuada para producir señales desplazadas dentro del detector y, al mismo tiempo, la producción del HNL no está todavía fuertemente suprimida. En cambio, para masas mayores, el HNL se vuelve progresivamente menos longevo para un mismo valor de \(|U|^2\), y las búsquedas short-lived pasan a dominar la exclusión.\\
+
+A masas cercanas a la masa del bosón \(Z\), las curvas crecen rápidamente. Este comportamiento se debe principalmente a la supresión del espacio de fases en la producción \(Z\to \nu N\) cuando \(m_N\) se aproxima a \(m_Z\). Como consecuencia, para masas muy altas se necesita una mezcla mayor para producir un número observable de eventos, y el límite sobre \(|U|^2\) se debilita.\\
+
+La comparación entre benchmarks muestra que las diferencias de sabor son más relevantes en la región de bajas masas. En particular, el escenario \(\tau\)-only tiende a dar límites algo más débiles en esa zona. Esto se debe a que, por debajo del umbral del tau ($\sim 1.78$ GeV), los canales cargados que contienen \(\tau\) en el estado final no están cinemáticamente disponibles, lo que modifica la anchura total y los branching ratios visibles. En cambio, a masas mayores, una vez superados los umbrales relevantes, las curvas de los distintos benchmarks tienden a aproximarse, indicando que la dependencia con la composición de sabor se vuelve menos pronunciada.\\
+
+A partir de las curvas short-lived y long-lived se construye, como aproximación, una envolvente tomando para cada masa el límite más restrictivo entre short-lived y long-lived. El resultado se muestra en la Fig.~\ref{fig:exclusion_envolvente_benchmarks}.
+
+\begin{figure}[h!]
+    \centering
+     \includegraphics[width=0.78\textwidth]{images/exclusion_U2_envolvente.png}
+    \caption{Exclusión global sobre la mezcla total \(|U|^2\) como función de la masa del neutrino pesado para distintos benchmarks de sabor. La curva mostrada para cada benchmark corresponde a la envolvente de los límites short-lived y long-lived, tomando en cada masa el límite más restrictivo. La región situada por encima de cada curva queda excluida.}
+    \label{fig:exclusion_envolvente_benchmarks}
+\end{figure}
+
+% La Fig.~\ref{fig:exclusion_envolvente_benchmarks} resume la sensibilidad efectiva del recasting de DELPHI. La dependencia del tiempo de vida con la masa y con la composición de sabor se traduce directamente en diferencias en las curvas de exclusión cogiendo la curva envolvente. A masas bajas, la envolvente sigue principalmente el comportamiento de las búsquedas long-lived, reflejando que el HNL tiene una longitud de decaimiento macroscópica y que las búsquedas de vértices desplazados son las más relevantes. En esta región, el límite mejora rápidamente al aumentar la masa, debido a la fuerte dependencia de la anchura con \(m_N\) por lo que pequeños cambios en la masa producen variaciones importantes en el tiempo de vida y, por tanto, en la probabilidad de decaimiento dentro del detector.\\
+
+% La Fig.~\ref{fig:exclusion_envolvente_benchmarks} resume la sensibilidad efectiva del recasting de DELPHI. La dependencia del tiempo de vida con la masa y con la composición de sabor se traduce directamente en diferencias en las curvas de exclusión cogiendo la curva envolvente. \\
+
+% En torno a masas de unos pocos GeV se alcanza la región de mayor sensibilidad, con límites del orden de $|U|^2 \sim 10^{-5}.$ Esta zona corresponde a un equilibrio favorable entre producción, tiempo de vida y eficiencia experimental. El HNL es suficientemente masivo como para decaer con una probabilidad apreciable dentro del detector, pero todavía no sufre una supresión cinemática importante en la producción a partir del bosón \(Z\).\\
+
+% La pequeña estructura que aparece alrededor de la escala marcada como switch hadrónico está asociada al cambio en el tratamiento de los modos hadrónicos. Esta característica no debe interpretarse como una resonancia física, sino como una consecuencia de pasar de una descripción efectiva de bajas masas a una descripción inclusiva en términos de quarks. El efecto es visible porque los canales hadrónicos contribuyen de forma importante a la anchura total y a los branching ratios visibles del HNL.\\
+
+% Para masas superiores a varios GeV, las curvas de los distintos benchmarks se vuelven prácticamente indistinguibles. Esto indica que, en esa región, la exclusión depende principalmente de la mezcla total \(|U|^2\) y de la cinemática de producción, mientras que la distribución concreta entre \(e\), \(\mu\) y \(\tau\) tiene un impacto menor. Finalmente, al acercarse a la masa del bosón \(Z\), la sensibilidad se pierde rápidamente por la supresión de la producción \(Z\to \nu N\), lo que obliga a valores cada vez mayores de \(|U|^2\) para obtener una señal observable.\\
+
+Por tnato, estas curvas muestran que la reinterpretación de DELPHI en términos de \(|U|^2\) depende de la composición de sabor, especialmente a masas bajas. Sin embargo, también muestran que en una amplia región de masas intermedias y altas los distintos benchmarks convergen hacia límites muy similares. \\
+
+Hasta este punto, los benchmarks de sabor se han introducido como hipótesis externas. El siguiente paso consiste en estudiar si estas composiciones pueden surgir de manera natural en escenarios con más de un neutrino pesado. Para ello, en la siguiente sección se analizarán modelos con dos HNLs, donde las mezclas con \(e\), \(\mu\) y \(\tau\) están correlacionadas por la estructura de Yukawas y por los parámetros de mezcla de los neutrinos ligeros. Esta motivación conduce al uso de diagramas ternarios de sabor, que permiten visualizar qué regiones del espacio de mezclas son favorecidas y seleccionar nuevos benchmarks físicamente motivados.
+
+\section{Diagramas de sabor y construcción de benchmarks}
+
+En las secciones anteriores se ha estudiado cómo los límites obtenidos a partir del recasting de DELPHI dependen de la hipótesis de sabor asumida para el neutrino pesado. Por ello, la interpretación de los límites experimentales en términos de una mezcla total \(|U|^2\) requiere especificar cómo se reparte esa mezcla entre los tres sabores leptónicos.\\
+
+% Hasta ahora, los benchmarks considerados se han introducido como hipótesis simplificadas. Por un lado, se han estudiado los casos de dominancia pura en un único sabor, \(e\)-only, \(\mu\)-only y \(\tau\)-only. Por otro lado, se han considerado benchmarks mixtos como \(3a\) y \(3b\), habitualmente utilizados como referencias fenomenológicas \colorbox{red}{REFERENCIAS}. Sin embargo, en un modelo concreto con neutrinos pesados, las mezclas de sabor no tienen por qué ser arbitrarias. En general, están determinadas por la estructura de Yukawas, por la matriz de mezcla de los neutrinos ligeros y por los parámetros libres del sector pesado.\\
+
+El objetivo de esta sección es estudiar de forma más sistemáticaa qué composiciones de sabor pueden aparecer en escenarios con uno o varios HNLs. Para ello se utilizan diagramas ternarios, que permiten representar de manera compacta el reparto relativo de la mezcla entre los sabores \(e\), \(\mu\) y \(\tau\). Esta herramienta resulta especialmente útil para visualizar la posición de los benchmarks utilizados anteriormente y definir nuevos benchmarks motivados por la estructura de sabor en escenarios con dos neutrinos pesados.
+\colorbox{red}{INTRODUCIR ETA}
+\subsection{Caso con un único HNL: interpretación geométrica de los benchmarks 3a y 3b}
+
+Como primer paso, es útil estudiar el caso en el que solo tenemos un único neutrino pesado \(N\). Este caso resulta especialmente útil para interpretar geométricamente los benchmarks empleados en la literatura y utilizados en las secciones anteriores para el recasting de DELPHI.\\
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.72\textwidth]{images/diagramaHNL1.png}
+    \caption{Diagrama ternario de sabor para el caso de un único HNL. Los vértices corresponden a dominancia pura en \(e\), \(\mu\) y \(\tau\). Se muestran también los benchmarks \(3a\) y \(3b\), utilizados como hipótesis de sabor representativas en la reinterpretación de los límites experimentales.}
+    \label{fig:triangulo_1HNL_benchmarks}
+\end{figure}
+
+% La Fig.~\ref{fig:triangulo_1HNL_benchmarks} permite visualizar de forma directa el significado físico de cada benchmark. Los casos \(e\)-only, \(\mu\)-only y \(\tau\)-only se encuentran en los vértices y representan hipótesis extremas, en las que toda la mezcla del HNL está concentrada en un único sabor. Estos escenarios son útiles para comparar con los límites experimentales presentados habitualmente como restricciones sobre \(|U_{eN}|^2\), \(|U_{\mu N}|^2\) o \(|U_{\tau N}|^2\) por separado.\\
+
+% El benchmark \(3a\), al estar situado sobre el lado \(\mu\)-\(\tau\), representa una situación intermedia entre los casos \(\mu\)-only y \(\tau\)-only. Su posición implica que la mezcla electrónica es despreciable, $f_e=0,$ mientras que las componentes muónica y tauónica contribuyen con el mismo peso relativo,
+
+% \[
+% f_\mu=f_\tau=\frac{1}{2}.
+% \]
+
+% Desde el punto de vista fenomenológico, este tipo de configuración puede producir diferencias respecto a los escenarios de dominancia pura, especialmente a bajas masas, donde los canales que involucran leptones \(\tau\) pueden estar cinemáticamente cerrados o suprimidos. Por tanto, aunque \(3a\) se encuentra sobre un lado del triángulo y no en el interior, no es equivalente a una simple dominancia muónica o tauónica.\\
+
+% El benchmark \(3b\), por su parte, se sitúa en el centro del triángulo. Esto refleja que los tres sabores contribuyen de manera comparable,
+
+% \[
+% f_e=f_\mu=f_\tau=\frac{1}{3}.
+% \]
+
+% Este escenario proporciona una referencia útil para estudiar configuraciones en las que la mezcla total \(|U|^2\) está repartida de forma aproximadamente uniforme entre los tres sabores. En este caso, los branching ratios y la anchura total reciben contribuciones de los tres sectores leptónicos, por lo que el resultado no puede identificarse con ninguno de los límites de dominancia pura.
+
+% La representación ternaria muestra también por qué es importante distinguir entre el tamaño absoluto de la mezcla y su composición de sabor. Dos puntos distintos del triángulo pueden tener el mismo valor de \(|U|^2\), pero corresponder a distribuciones diferentes entre \(e\), \(\mu\) y \(\tau\). Como consecuencia, pueden dar lugar a distintos tiempos de vida y a distintos branching ratios visibles. Esta es precisamente la razón por la que en la sección anterior las curvas de exclusión para \(3a\), \(3b\), \(e\)-only, \(\mu\)-only y \(\tau\)-only no coincidían exactamente en todo el rango de masas.\\
+
+% Este diagrama es de utilidad porque proporciona una interpretación geométrica sencilla de los benchmarks utilizados hasta ahora. Además, sirve como punto de partida para el caso más general con dos neutrinos pesados. En el caso de un solo HNL, un punto del triángulo basta para caracterizar la composición de sabor. Sin embargo, cuando existen dos estados pesados, \(N_4\) y \(N_5\), cada uno de ellos puede tener una composición de sabor distinta, y ambos puntos están correlacionados por la estructura del modelo. A partir de ahora, los diagramas ternarios no se utilizarán únicamente para representar hipótesis simplificadas, sino también para explorar las regiones de sabor generadas por modelos con dos HNLs y para definir nuevos benchmarks motivados por dicha estructura.
+% ---------------------------
+
+La Fig.~\ref{fig:triangulo_1HNL_benchmarks} muestra la distribución de composiciones de sabor obtenida para el caso de un único HNL, separando los resultados para ordenamiento normal (NO) y ordenamiento invertido (IO). Cada punto del triángulo representa una posible combinación de las fracciones normalizadas $\frac{\eta_{ee}}{\mathrm{Tr}[\eta]},\frac{\eta_{\mu\mu}}{\mathrm{Tr}[\eta]},\frac{\eta_{\tau\tau}}{\mathrm{Tr}[\eta]};$ de manera que la posición dentro del triángulo indica cómo se reparte la mezcla total entre los sabores \(e\), \(\mu\) y \(\tau\). La normalización por \(\mathrm{Tr}[\eta]\) elimina la dependencia con el tamaño absoluto de la mezcla y permite estudiar únicamente la composición relativa de sabor.\\
+
+Una primera observación es que los puntos no llenan todo el triángulo. Esto indica que, una vez impuestas las relaciones del modelo y los parámetros de mezcla de los neutrinos ligeros, las composiciones de sabor posibles no son arbitrarias En lugar de ello, aparecen regiones preferentes que dependen del ordenamiento de masas de los neutrinos ligeros. Por tanto, los diagramas ternarios permiten visualizar de forma directa qué hipótesis de sabor son compatibles o más naturales dentro del escenario considerado.\\
+
+En el caso de ordenamiento normal, los puntos se concentran en una banda bastante estrecha cercana al lado izquierdo del triángulo. Esto corresponde a configuraciones con una componente electrónica reducida y con una mezcla repartida principalmente entre los sabores \(\mu\) y \(\tau\). Físicamente, esto significa que en este escenario la estructura de mezcla favorece composiciones próximas al plano \(\mu\)-\(\tau\), aunque no necesariamente con una mezcla electrónica exactamente nula. Esta característica justifica el uso de benchmarks del tipo \(3a\), que representan de forma simplificada una mezcla dominada por los sabores muónico y tauónico.\\
+
+Para ordenamiento invertido, la región permitida es diferente y se extiende hacia valores mayores de la componente electrónica. En este caso, el espacio de sabores accesible cubre una banda más amplia, que conecta regiones con mezcla importante en \(e\) con configuraciones más próximas a una mezcla distribuida entre los tres sabores. Esta diferencia entre NO e IO refleja que la composición de sabor del HNL está directamente relacionada con la estructura de la matriz de mezcla de los neutrinos ligeros y, por tanto, depende del ordenamiento de masas.\\
+
+Los benchmarks \(3a\) y \(3b\) aparecen indicados mediante estrellas. El benchmark \(3a\) puede interpretarse como una aproximacin a configuraciones con componente electrónica pequeña. La figura muestra que este benchmark captura de forma sencilla una región importante del espacio de sabor, especialmente en escenarios donde la mezcla está dominada por \(\mu\) y \(\tau\).\\
+
+El benchmark \(3b\), por el contrario, se encuentra en una zona más central del triángulo. Su posición lo convierte en una referencia útil para estudiar escenarios en los que ninguna componente de sabor domina claramente sobre las demás. En la figura se observa que este punto es especialmente representativo de regiones compatibles con el ordenamiento invertido, donde la componente electrónica puede ser comparable a las componentes muónica y tauónica.\\
+
+% Esta figura cumple, por tanto, una función de validación conceptual de los benchmarks utilizados previamente. Los puntos \(3a\) y \(3b\) no deben entenderse como predicciones únicas del modelo, sino como aproximaciones simples a regiones físicamente diferenciadas del espacio de sabor. El benchmark \(3a\) representa el límite de mezcla dominada por \(\mu\) y \(\tau\), mientras que \(3b\) representa una configuración más democrática. Esta interpretación será útil al extender el análisis al caso con dos HNLs, donde cada estado pesado puede ocupar una región distinta del triángulo y las composiciones de sabor estarán correlacionadas por la estructura de Yukawas.\\
+
+\subsection{Extensión a dos neutrinos pesados}
+
+El caso con un único HNL permite representar la composición de sabor mediante un único punto en el triángulo. Al pasar de uno a dos HNLs, los diagramas ternarios indican también cómo se relacionan entre sí las composiciones de \(N_4\) y \(N_5\). Esta información es importante para definir benchmarks consistentes. En general, no es correcto asumir que ambos HNLs pueden situarse simultáneamente en el mismo benchmark de sabor, ya que fijar la composición de uno de ellos restringe automáticamente la composición del otro.\\
+
+En este trabajo se estudia primero la distribución de sabores de los estados físicos \(N_4\) y \(N_5\) tras rotar la matriz de masas pesada. Esta rotación es necesaria para pasar de la base original de Yukawas a la base de autovalores de masa, que es la relevante para describir los estados que se propagan y decaen físicamente. Las composiciones de sabor resultantes se muestran en la Fig.~\ref{fig:triangulos_N4_N5_rotados}.\\
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/diagramaHNL1_indicado.png}
+        \caption{\(N_4\)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/diagramaHNL2_indicado.png}
+        \caption{\(N_5\)}
+    \end{subfigure}
+    \caption{Diagramas ternarios de sabor para los estados físicos \(N_4\) y \(N_5\) tras rotar la matriz de masas pesada. Cada punto representa una posible composición de sabor obtenida al variar los parámetros libres del modelo. Se muestran por separado los resultados para ordenamiento normal e invertido, junto con los benchmarks \(3a\) y \(3b\).}
+    \label{fig:triangulos_N4_N5_rotados}
+\end{figure}
+
+La Fig.~\ref{fig:triangulos_N4_N5_rotados} muestra qué composiciones de sabor puede alcanzar \(N_4\) por separado y qué composiciones puede alcanzar \(N_5\) por separado. En el escaneo realizado, las regiones pobladas por ambos estados resultan muy similares a simple vista. Por tanto, de esta figura no se puede concluir que \(N_4\) y \(N_5\) ocupen necesariamente regiones de sabor distintas.\\
+
+El hecho de que las regiones sean parecidas no significa que las composiciones de \(N_4\) y \(N_5\) sean independientes. Lo que pasa es que, al proyectar todos los puntos del escaneo sobre un único triángulo para cada HNL, se pierde la información de qué punto de \(N_4\) está asociado a qué punto de \(N_5\). En otras palabras, la figura indica el conjunto de sabores accesibles para cada estado, pero no muestra la correlación punto a punto entre ambos.\\
+
+Por esta razón, para estudiar la estructura de sabor del escenario con dos HNLs no basta con comparar las regiones de \(N_4\) y \(N_5\). Para estudiar de forma más explícita estas correlaciones, se puede imponer que uno de los dos HNLs esté cerca de un benchmark dado y analizar dónde cae el otro estado pesado. Este procedimiento permite responder a una pregunta físicamente importante: si uno de los HNLs reproduce aproximadamente una hipótesis de sabor conocida, como \(3a\) o \(3b\), ¿qué composición de sabor queda predicha para el segundo HNL?\\
+
+En la Fig.~\ref{fig:triangulos_correlacionados_benchmarks} se muestran dos ejemplos de este análisis. En el primer caso se seleccionan puntos en los que \(N_4\) se encuentra cerca del benchmark \(3a\) para ordenamiento normal, y se representa la posición correlacionada de \(N_5\). En el segundo caso se seleccionan puntos en los que \(N_4\) se encuentra cerca del benchmark \(3b\) para ordenamiento invertido, y se muestra de nuevo la región correspondiente al otro HNL.\\
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/HNL4_HNL5_NO3a.png}
+        \caption{NO: \(N_4\) cerca de \(3a\)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/HNL4_HNL5_IO3b.png}
+        \caption{IO: \(N_4\) cerca de \(3b\)}
+    \end{subfigure}
+    \caption{Correlación entre las composiciones de sabor de \(N_4\) y \(N_5\). En cada panel se seleccionan puntos para los que uno de los HNLs se encuentra cerca de un benchmark objetivo y se muestra la región correspondiente al otro HNL. Esto ilustra que las composiciones de sabor de ambos estados pesados no son independientes.}
+    \label{fig:triangulos_correlacionados_benchmarks}
+\end{figure}
+
+La Fig.~\ref{fig:triangulos_correlacionados_benchmarks} muestra de forma clara que fijar la composición de sabor de un HNL restringe la del otro. En el caso de ordenamiento normal, cuando \(N_4\) se selecciona cerca del benchmark \(3a\), los puntos correspondientes a \(N_5\) no se distribuyen libremente por el triángulo, sino que se concentran en una región compacta desplazada respecto al benchmark objetivo. Esto significa que un escenario en el que un HNL se parece a \(3a\) no implica que el segundo HNL tenga también una composición de tipo \(3a\). Al contrario, la estructura del modelo predice una composición correlacionada distinta para el otro estado pesado. Se observa que, en este caso, los puntos correspondientes para el segundo HNL tienen una componente electrónica ligeramente mayor que en el caso del primer HNL. La correlación es bastante buena, pero experimentalmente implicaría que si se descubre un HNL en el benchamrk 3a  y con NO, se predeciría la existencia de un segundo HNL con una fracción electrónica pequeña pero no despreciable.\\
+
+De forma análoga, en el caso de ordenamiento invertido, al seleccionar configuraciones en las que \(N_4\) se sitúa cerca de \(3b\), el segundo HNL aparece en una región diferente del triángulo. Esta región no coincide exactamente con el benchmark democrático, sino que presenta una composición desplazada hacia otro reparto de sabores. Esto implicaría la correlación de un segundo neutrino pesado con una componente electrónica bastante mayor que el primero.\\
+
+Estos resultados tienen una consecuencia importante para la definición de benchmarks en escenarios con dos neutrinos pesados. En un análisis con un único HNL, un benchmark como \(3a\) o \(3b\) fija completamente la composición de sabor del estado pesado. En cambio, en un escenario con dos HNLs, un benchmark debe especificar no solo la composición de uno de los estados, sino el par de composiciones correlacionadas
+
+\[
+\left[
+(f_{e4},f_{\mu4},f_{\tau4}),
+(f_{e5},f_{\mu5},f_{\tau5})
+\right].
+\]
+
+Por tanto, al pasar de un único HNL a dos estados pesados, el benchmark deja de estar definido por un solo punto del triángulo y pasa a estar caracterizado por dos puntos correlacionados, uno para \(N_4\) y otro para \(N_5\).\\
+
+% Por tanto, los diagramas de sabor para dos HNL muestran que la estructura del modelo restringe fuertemente las composiciones posibles de \(N_4\) y \(N_5\), y que ambas están correlacionadas. Esta observación motiva la definición de benchmarks nuevos como pares de composiciones de sabor, en lugar de puntos aislados del triángulo. En la siguiente subsección se estudiará cómo estas regiones cambian al variar el parámetro \(\kappa\), que controla la importancia relativa de los vectores de Yukawa y modifica la extensión del espacio de sabor accesible.
+
+\subsection{Dependencia con el parámetro \texorpdfstring{$\kappa$}{kappa}}
+
+
+En las subseciones anteriores se ha visto que, en escenarios con dos neutrinos pesados, las composiciones de sabor de \(N_4\) y \(N_5\) no deben tratarse como hipótesis independientes. Ambas están determinadas por la misma estructura de Yukawas y por los parámetros de mezcla de los neutrinos ligeros. En esta subsección se estudia cómo cambia el espacio de sabor accesible al variar el parámetro \(\kappa\) en el intervalo $[0.01, 1]$.\\
+
+En la parametrización empleada, \(\kappa\) controla la importancia relativa de las dos estructuras de Yukawa que contribuyen a las mezclas de los estados pesados. Por tanto, modificar \(\kappa\) equivale a cambiar el peso relativo con el que dichas estructuras entran en las mezclas de \(N_4\) y \(N_5\). Esta variación no afecta únicamente al tamaño absoluto de los acoplamientos, sino también a la composición relativa de sabor, es decir, al punto que cada HNL ocupa dentro del triángulo.\\
+
+De forma esquemática, si las mezclas de los HNLs reciben contribuciones de dos direcciones de Yukawa distintas, el parámetro \(\kappa\) determina cuál de ellas domina. Para valores pequeños de \(\kappa\), una de las estructuras tiene mayor peso relativo, mientras que para valores cercanos a 1 ambas contribuciones son comparables. Como consecuencia, al variar \(\kappa\) se recorren distintas regiones del triángulo de sabor.\\
+
+Esta dependencia se muestra en la Fig.~\ref{fig:kappa_coloreado_triangulos}, donde cada punto corresponde a una elección de las fases libres del modelo y el color indica el valor de \(\kappa\). Se presentan por separado los resultados para \(N_4\) y \(N_5\), tanto en ordenamiento normal como en ordenamiento invertido.\\
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/NO_N4_kappa_colored.png}
+        \caption{NO, \(N_4\)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/NO_N5_kappa_colored.png}
+        \caption{NO, \(N_5\)}
+    \end{subfigure}
+    
+    \vspace{0.3cm}
+    
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/IO_N4_kappa_colored.png}
+        \caption{IO, \(N_4\)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/IO_N5_kappa_colored.png}
+        \caption{IO, \(N_5\)}
+    \end{subfigure}
+    \caption{Diagramas ternarios de sabor para \(N_4\) y \(N_5\), coloreados según el valor del parámetro \(\kappa\). Cada punto representa una composicion de sabor obtenida al escanear las fases libres. El color muestra cómo distintas regiones del triángulo están asociadas a distintos valores de \(\kappa\).}
+    \label{fig:kappa_coloreado_triangulos}
+\end{figure}
+
+La Fig.~\ref{fig:kappa_coloreado_triangulos} muestra que el parámetro \(\kappa\) tiene un efecto claro sobre la posición de los puntos en el triángulo. Los distintos valores de \(\kappa\) no aparecen distribuidos de forma aleatoria, sino que forman una especie de gradientes dentro de las regiones accesibles. Esto indica que \(\kappa\) no actúa únicamente como una normalización global, sino que modifica el reparto relativo de mezcla entre los sabores \(e\), \(\mu\) y \(\tau\).\\
+
+En el caso de ordenameinto normal, las regiones accesibles tienden a localizarse cerca del sector dominado por \(\mu\) y \(\tau\), con una componente electrónica moderada o reducida dependiendo del neutrino pesado. Al variar \(\kappa\), los puntos se desplazan a lo largo de bandas dentro del triángulo, mostrando que el balance entre los dos vectores de Yukawa permite composiciones de sabor distintas. En particular, valores diferentes de \(\kappa\) seleccionan zonas diferentes dentro de la misma región global.\\
+
+Para ordenamiento invertido, el comportamiento es cualitativametne distinto. Las regiones accesibles se extienden hacia zonas con mayor componente electronica, especialmente para uno de los neutrinos pesados. Esto muestra que la estructura de mezcla asociada al ordenamiento invertido favorece composiciones de sabor diferentes a las del ordenamiento normal. La variación de \(\kappa\) permite recorrer esa región de manera continua, desplazando los puntos entre configuraciones más electrónicas y configuraciones más equilibradas entre los tres sabores.\\
+
+La comparación entre \(N_4\) y \(N_5\) muestra además que la dependencia con \(\kappa\) no tiene por qué manifestarse de la misma forma en ambos neutrinos. Aunque las regiones accesibles para \(N_4\) y \(N_5\) pueden parecer similares cuando se representan todos los puntos del escaneo, el coloreado en función de \(\kappa\) revela que esas regiones no se recorren de forma uniforme. Distintos valores de \(\kappa\) tienden a ocupar zonas diferentes del triángulo, lo que permite interpretar este parámetro como una forma de ordenar el espacio de sabor. Esto significa que cuando una de los vectores de Yukawa domina la composición de sabor del HNL se aproxima a la dirección de sabor asociada a dicho vector. Cuando ambas contribuciones son comparables, la mezcla resultante puede desplazarse hacia regiones intermedias del triángulo. Por tanto, variar \(\kappa\) permite pasar de configuraciones más alineadas con una dirección de Yukawa dominante a configuraciones donde la interferencia o combinación de ambas estructuras genera mezclas más distribuidas.\\
+
+% Si \(\kappa\) fija qué regiones del triángulo son accesibles o más naturales, entonces no todos los puntos del triángulo son igualmente representativos. Los benchmarks deben elegirse teniendo en cuenta las regiones pobladas para valores razonables de \(\kappa\), y no únicamente a partir de aproximaciones sencillas como dominancia pura en un sabor o mezcla democrática.\\
+
+La Fig.~\ref{fig:kappa_coloreado_triangulos} también muestra que los benchmarks tradicionales \(3a\) y \(3b\) pueden interpretarse como referencias útiles, pero no necesariamente como puntos centrales de todas las regiones permitidas. Dependiendo del ordenamiento de masas y del estado pesado considerado, las regiones generadas al variar \(\kappa\) pueden acercarse a \(3a\), a \(3b\), o desplazarse hacia composiciones distintas. Esto da pie a la introducción de nuevos benchmarks adaptados al caso con dos HNLs.\\
+
+\subsection{Definición de nuevos benchmarks de sabor}
+
+En el caso con dos HNLs puede convenir definir nuevos benchmarks adaptados a las regiones efectivamente pobladas en los diagramas ternarios. La idea no es reemplazar los benchmarks \(3a\) y \(3b\), sino añadir unos nuevos con puntos representativos de las configuraciones de sabor.\\
+
+A partir de los diagramas de sabor se identifican tres configuraciones representativas. La primera, que denominaremos \(BM_{\mu\tau}\), describe una mezcla dominada por los sabores \(\mu\) y \(\tau\), con una componente electrónica pequeña. Este benchmark está motivado por la región cercana al lado \(\mu\)-\(\tau\) del triángulo y puede entenderse como una generalización del benchmark \(3a\).\\
+
+La segunda configuración, \(BM_{\rm qdem}\), corresponde a una composición aproximadamente democrática entre los tres sabores. Este benchmark está motivado por las regiones próximas al centro del triángulo y proporciona una generalización del benchmark \(3b\), aunque no tiene por qué coincidir exactamente con el punto idealizado.\\
+
+Por último, se define un benchmark \(BM_e\), caracterizado por una componente electrónica dominante o al menos significativamente mayor que en los otros dos casos. Este benchmark permite estudiar configuraciones de sabor que no están bien representadas ni por \(3a\) ni por \(3b\), y que aparecen de forma natural en ciertas regiones del espacio de parámetros, especialmente para uno de los dos HNLs.\\
+
+Las posiciones de estos benchmarks se muestran en las Figs.~\ref{fig:nuevos_benchmarks_N4} y \ref{fig:nuevos_benchmarks_N5}, donde se representan por separado las composiciones de sabor de \(N_4\) y \(N_5\). Las estrellas indican los benchmarks de referencia en el triángulo.\\
+
+\begin{figure}[h!]
+    \centering
+     \includegraphics[width=0.75\textwidth]{images/N4_nuevos_bm.png}
+    \caption{Diagrama ternario de sabor para \(N_4\) con los nuevos benchmarks. Se muestran las regiones accesibles para ordenamiento normal e invertido, junto con los benchmarks \(BM_{\mu\tau}\), \(BM_{\rm qdem}\) y \(BM_e\). Los círculos indican los puntos seleccionados del escaneo para \(N_4\), compatibles con la estructura del modelo.}
+    \label{fig:nuevos_benchmarks_N4}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering \includegraphics[width=0.75\textwidth]{images/N5_nuevos_bm.png}
+    \caption{Diagrama ternario de sabor para \(N_5\) con los nuevos benchmarks. Se muestran las regiones accesibles para ordenamiento normal e invertido, junto con los benchmarks \(BM_{\mu\tau}\), \(BM_{\rm qdem}\) y \(BM_e\). Los puntos seleccionados para \(N_5\) están correlacionados con los correspondientes de \(N_4\), por lo que el benchmark completo debe entenderse como un par de composiciones de sabor.}
+    \label{fig:nuevos_benchmarks_N5}
+\end{figure}
+
+La Fig.~\ref{fig:nuevos_benchmarks_N4} muestra que, para \(N_4\), las regiones accesibles se sitúan cerca de la región con componente electrónica pequeña y mezcla principalmente en los sabores \(\mu\) y \(\tau\). Esto justifica la elección de un benchmark del tipo \(BM_{\mu\tau}\), que captura una configuración próxima al benchmark \(3a\), pero adaptada a la región concreta generada por el modelo.\\
+
+En el ordenamiento invertido, la región de \(N_4\) se encuentra más próxima a composiciones intermedias, con contribuciones comparables de los tres sabores. Por ello, el benchmark \(BM_{\rm qdem}\) proporciona una referencia adecuada para describir esta zona. Aunque se parece al benchmark \(3b\), debe verse como una versión que se ajusta a la región poblada por el escaneo, y no necesariamente como una mezcla exactamente democrática.\\
+
+La Fig.~\ref{fig:nuevos_benchmarks_N5} muestra la información complementaria para el segundo estado pesado. En este caso se observa que las regiones de sabor pueden desplazarse de forma significativa respecto a las de \(N_4\). En particular, para uno de los ordenamientos aparece una región con componente electrónica grande, motivando la introducción del benchmark \(BM_e\). Este benchmark resulta especialmente útil porque representa una zona del espacio de sabor que no queda descrita por los benchmarks tradicionales \(3a\) y \(3b\).\\
+
+Siguiendo la lógica anterior, la forma más precisa de presentar estos benchmarks es mediante pares de composiciones para $N_4$ y $N_5$. Los valores numéricos de las fracciones de sabor se exponen en la Tabla~\ref{tab:nuevos_benchmarks_2HNL}\\
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|c|c|c|ccc|ccc|}
+        \hline
+        Benchmark & Ordanamiento & HNL de referencia
+        & \(f_{e4}\) & \(f_{\mu4}\) & \(f_{\tau4}\)
+        & \(f_{e5}\) & \(f_{\mu5}\) & \(f_{\tau5}\) \\
+        \hline
+        \(BM_{\mu\tau}\) & Normal & $N_4$ & 0.02 & 0.465 & 0.465 & 0.30 & 0.30 & 0.40 \\
+        \(BM_{\rm qdem}\) & Invertido & $N_4$ & 0.30 & 0.35 & 0.35 & 0.67 & 0.11 & 0.22 \\
+        \(BM_e\) & Invertido & $N_5$ & 0.30 & 0.30 & 0.40 & 0.68 & 0.16 & 0.16 \\
+        \hline
+    \end{tabular}
+    \caption{Nuevos benchmarks de sabor para el caso con dos HNLs. Cada benchmark se define como un par de composiciones correlacionadas, una para \(N_4\) y otra para \(N_5\).}
+    \label{tab:nuevos_benchmarks_2HNL}
+\end{table}
+
+Esta tabla pone de manifiesto la diferencia respecto al caso de un único HNL. En el caso de un solo estado pesado, un benchmark como \(3a\) o \(3b\) se especifica mediante una única terna de fracciones. En cambio, en el caso de dos HNLs, cada benchmark contiene dos ternas, una para cada estado pesado. Por tanto, la información relevante no es solo qué punto del triángulo se elige, sino qué par de puntos puede aparecer de forma relacionada.\\ 
+
+El benchmark \(BM_{\mu\tau}\) se define a partir de configuraciones en las que \(N_4\) presenta una mezcla dominada por los sabores \(\mu\) y \(\tau\), con componente electrónica pequeña. El estado correlacionado \(N_5\) tiene en ese caso una composición más cercana a una mezcla repartida entre los tres sabores.\\
+
+El benchmark \(BM_{\rm qdem}\) representa configuraciones en las que \(N_4\) se encuentra en una región aproximadamente democrática. Para esos mismos puntos del espacio de parámetros, \(N_5\) aparece desplazado hacia una región con componente electrónica importante.\\
+
+Finalmente, \(BM_e\) se introduce para representar configuraciones en las que \(N_5\) tiene una componente electrónica dominante. El punto correspondiente de \(N_4\) no es independiente, sino que viene fijado por la misma elección de parámetros del modelo.\\
+
+Los nuevos benchmarks definidos en esta sección proporcionan una forma resumida de incorporar esta información. \(BM_{\mu\tau}\) permite estudiar escenarios próximos a la dominancia en los sabores muónico y tauónico; \(BM_{\rm qdem}\) representa configuraciones con mezcla repartida entre los tres sabores; y \(BM_e\) cubre regiones con componente electrónica grande. De este modo, los tres benchmarks permiten explorar de forma rápida regiones distintas del espacio de sabor.\\
+
+% En resumen, los diagramas ternarios no solo sirven para visualizar las mezclas de sabor, sino también para construir benchmarks físicamente motivados. En el caso con dos HNLs, estos benchmarks deben definirse como pares correlacionados de composiciones de sabor. Esta construcción conecta directamente la estructura del sector de Yukawas con la reinterpretación de límites experimentales, y proporciona una base más realista para extender los resultados del recasting de DELPHI a escenarios con más de un neutrino pesado.
+
